@@ -16,7 +16,10 @@ ASSETS = pathlib.Path(__file__).parent / "assets"
 
 @st.cache_resource
 def b64(name):
-    return base64.b64encode((ASSETS / name).read_bytes()).decode()
+    p = ASSETS / name
+    if not p.exists():
+        p = ASSETS.parent / name
+    return base64.b64encode(p.read_bytes()).decode()
 
 
 HERO, WAVE, FRET, SEAL = b64("hero.jpg"), b64("wave.png"), b64("fret.png"), b64("seal.png")
