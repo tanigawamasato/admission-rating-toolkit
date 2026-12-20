@@ -9,17 +9,63 @@ import engine as E
 
 st.set_page_config(page_title="Admission Rating Toolkit", page_icon="▦", layout="wide")
 INK, AI, TETSU, BEN, ODO, RIK, KIN, AIJ = "#2B2B2B", "#165E83", "#17184B", "#8F2E14", "#8A6420", "#888E7E", "#FBFAF5", "#EBF6F7"
+import base64, pathlib
+import altair as alt
+ASSETS = pathlib.Path(__file__).parent / "assets"
+
+
+@st.cache_resource
+def b64(name):
+    return base64.b64encode((ASSETS / name).read_bytes()).decode()
+
+
+HERO, WAVE, FRET, SEAL = b64("hero.jpg"), b64("wave.png"), b64("fret.png"), b64("seal.png")
 st.markdown(f"""<style>
-html, body, [class*="css"] {{ font-size: 16px; line-height: 1.7; }}
-h1, h2, h3 {{ color: {TETSU}; font-family: Georgia, Cambria, serif; line-height: 1.35; }}
-h1 {{ border-bottom: 1px solid {RIK}; padding-bottom: .35rem; }}
-.kicker {{ color: {ODO}; letter-spacing: .22em; font-size: .8rem; font-weight: 700; text-transform: uppercase; }}
-.card {{ background: {AIJ}; border: 1px solid #B9D4DE; border-top: 3px solid {AI}; padding: .9rem 1.1rem; margin: .35rem 0 .9rem 0; }}
-.quote {{ color: {AI}; font-style: italic; font-family: Georgia, serif; margin: .6rem 0 .2rem 1.2rem; }}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap');
+html, body, [class*="css"], .stMarkdown, p, li, label, input, textarea {{ font-family: 'Noto Sans', 'DejaVu Sans', Arial, sans-serif; }}
+html, body {{ font-size: 16px; line-height: 1.7; }}
+[data-testid="stAppViewContainer"] {{ background-color: {KIN}; background-image: url(data:image/png;base64,{WAVE}); background-size: 104px 52px; }}
+[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ background: rgba(251,250,245,.94); border: 1px solid #E3DCC8; border-top: 0; padding: 0 2.2rem 2.4rem 2.2rem !important; max-width: 1180px; box-shadow: none; }}
+[data-testid="stSidebar"] {{ background-color: {TETSU}; background-image: url(data:image/png;base64,{FRET}); background-size: 80px 80px; border-right: 3px solid #C39143; }}
+[data-testid="stSidebar"] * {{ color: #EEE8D8 !important; }}
+[data-testid="stSidebar"] [role="radiogroup"] label {{ padding: .28rem .4rem; border-bottom: 1px solid rgba(195,145,67,.18); }}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: rgba(195,145,67,.12); }}
+.side-brand {{ display: flex; align-items: center; gap: .7rem; margin: .2rem 0 1rem 0; }}
+.side-brand img {{ width: 46px; height: 46px; }}
+.side-brand div {{ font-family: 'Noto Serif', Georgia, serif; font-weight: 700; line-height: 1.25; font-size: .98rem; }}
+h1, h2, h3, .hero-title, .band-title {{ font-family: 'Noto Serif', Georgia, serif !important; color: {TETSU}; line-height: 1.35; }}
+h2, h3 {{ border-bottom: 1px solid #D9D3C3; padding-bottom: .25rem; margin-top: 1.4rem; }}
+.hero {{ position: relative; margin: 0 -2.2rem 1.6rem -2.2rem; min-height: 300px; background: {TETSU} url(data:image/jpeg;base64,{HERO}) right center / cover no-repeat; color: #F5F1E6; padding: 2.4rem 2.4rem 2rem 2.4rem; }}
+.hero .seal {{ width: 74px; height: 74px; margin-bottom: 1rem; }}
+.hero .kick {{ color: #D9AE62; letter-spacing: .24em; font-size: .78rem; font-weight: 700; text-transform: uppercase; }}
+.hero .hero-title {{ color: #FFFFFF !important; font-size: 2.35rem; font-weight: 700; margin: .25rem 0 .6rem 0; max-width: 34rem; }}
+.hero p {{ color: #E4E0D4; max-width: 36rem; font-size: 1rem; line-height: 1.65; }}
+.band {{ margin: 0 -2.2rem 1.4rem -2.2rem; height: 132px; background: {TETSU} url(data:image/jpeg;base64,{HERO}) right 30% / cover no-repeat; display: flex; align-items: flex-end; padding: 0 2.2rem 1.1rem 2.2rem; }}
+.band .band-title {{ color: #FFFFFF !important; font-size: 1.75rem; font-weight: 700; margin: 0; }}
+.band .kick {{ color: #D9AE62; letter-spacing: .2em; font-size: .72rem; font-weight: 700; text-transform: uppercase; margin-bottom: .2rem; }}
+.card {{ background: #FFFFFF; border: 1px solid #D6E2E7; border-left: 4px solid {AI}; padding: .9rem 1.1rem; margin: .35rem 0 .8rem 0; }}
+.pr {{ display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem; padding: .55rem 0; border-top: 1px solid #DDD6C4; }}
+.pr .n {{ font-family: 'Noto Serif', Georgia, serif; font-size: 1.6rem; font-weight: 700; color: {AI}; line-height: 1.1; }}
+.quote {{ color: {AI}; font-style: italic; font-family: 'Noto Serif', Georgia, serif; margin: 1rem 0 .2rem 1.2rem; border-left: 3px solid #C39143; padding-left: 1rem; }}
 .by {{ text-align: right; font-size: .9rem; margin-bottom: 1rem; }}
-.ev {{ background: {KIN}; border: 1px solid #E2D6BC; padding: .5rem .8rem; font-size: .9rem; margin: .2rem 0; }}
-div[data-testid="stMetricValue"] {{ color: {AI}; }}
+.ev {{ background: #FFFFFF; border: 1px solid #E2D6BC; border-left: 3px solid #C39143; padding: .5rem .8rem; font-size: .9rem; margin: .2rem 0; }}
+div[data-testid="stMetric"] {{ background: #FFFFFF; border: 1px solid #D6E2E7; border-top: 3px solid {AI}; padding: .7rem 1rem; }}
+div[data-testid="stMetricValue"] {{ color: {TETSU}; font-family: 'Noto Serif', Georgia, serif; }}
+.stButton button, .stDownloadButton button {{ border-radius: 2px; border: 1px solid {AI}; }}
+[data-testid="stExpander"] {{ background: #FFFFFF; border-radius: 2px; }}
 </style>""", unsafe_allow_html=True)
+
+
+def band(title):
+    st.markdown(f"<div class='band'><div><div class='kick'>{L['kicker']}</div><div class='band-title'>{title}</div></div></div>", unsafe_allow_html=True)
+
+
+PAL = [AI, BEN, "#C39143", TETSU, "#6A8F6B", RIK]
+def chart(c, h=None):
+    c = c.configure_view(stroke=None).configure_axis(labelFont="Noto Sans", titleFont="Noto Sans", labelColor=INK, titleColor=INK, gridColor="#E6E1D3", domainColor="#9AA0A6") \
+        .configure_legend(labelFont="Noto Sans", titleFont="Noto Sans", orient="bottom").configure_title(font="Noto Serif", color=TETSU, anchor="start")
+    st.altair_chart(c, width="stretch", **({"height": h} if h else {}))
 
 T = {
 "en": dict(
@@ -155,9 +201,22 @@ T = {
   rep_method="Әдіс және шектер", rep_method_text=["Көрсеткіштер бірінші модуль рейтингі R1 бойынша, R1 мен R2 келісімі екінші модульден кейін есептеледі.", "Ағын белгіленеді, егер 90 және одан жоғары рейтингтер үлесі барлық ағындар медианасынан 15 пунктке асса, рейтингтердің үштен бірінен көбі бүтін немесе жарты баллмен қойылса, шашырау 3 балл немесе одан аз әрі орташа 85-тен жоғары болса, сол студенттердің бестен бірі басқа пәнде бес балл немесе одан көп алшақтаса және R1 мен R2 корреляциясы 0,35-тен төмен болса.", "Сенімділік R1–R2 корреляциясы бойынша Спирмен–Браун түзетуімен бағаланады. 15 студенттен аз ағындарда көрсеткіштер жеке рейтингтермен бірге оқылады.", "Дереккөз: Kairolla, A., Sultan, I., Sulimenko, A., Kablashimov, A., & Erkembekov, B. (2026). Composing and auditing the admission rating: Criterion-referenced course assessment [Methodological handbook]. Ablai Khan Kazakh University of International Relations and World Languages."]),
 ),
 }
+EXTRA = {
+ "en": dict(map_h="Flags by course and stream", dist_h="Ratings by stream", contrib="Contribution of each component to the final grade, points", req_curve="Achievement required for a letter as the share without criteria grows",
+            risk_curve="Share of students on the wrong side of the boundary by reliability", rnd=["computed", "whole or half point"], module="Module", points="Points", share_lbl="Share without criteria", rel_lbl="Reliability", pct="%", course="Course", stream="Stream", flags="Flags",
+            comp4=["Classroom work", "Independent work", "Midterm control", "Examination"], letter_lbl="Letter", sim="simulation", shep="through the middle"),
+ "ru": dict(map_h="Флаги по дисциплинам и потокам", dist_h="Рейтинги по потокам", contrib="Вклад каждой составляющей в итоговую оценку, баллы", req_curve="Достижение, необходимое для буквы, по мере роста доли без критериев",
+            risk_curve="Доля студентов по другую сторону границы в зависимости от надёжности", rnd=["вычисленный", "целый или половинный балл"], module="Модуль", points="Баллы", share_lbl="Доля без критериев", rel_lbl="Надёжность", pct="%", course="Дисциплина", stream="Поток", flags="Флаги",
+            comp4=["Работа на занятиях", "Самостоятельная работа", "Рубежный контроль", "Экзамен"], letter_lbl="Буква", sim="моделирование", shep="через середину"),
+ "kz": dict(map_h="Пәндер мен ағындар бойынша белгілер", dist_h="Ағындар бойынша рейтингтер", contrib="Әр құрамдас бөліктің қорытынды бағаға үлесі, балл", req_curve="Критерийсіз үлес өскен сайын әріпке қажетті жетістік",
+            risk_curve="Сенімділікке байланысты шекараның қате жағындағы студенттер үлесі", rnd=["есептелген", "бүтін немесе жарты балл"], module="Модуль", points="Балл", share_lbl="Критерийсіз үлес", rel_lbl="Сенімділік", pct="%", course="Пән", stream="Ағын", flags="Белгілер",
+            comp4=["Сабақтағы жұмыс", "Өзіндік жұмыс", "Аралық бақылау", "Емтихан"], letter_lbl="Әріп", sim="модельдеу", shep="ортасы арқылы"),
+}
 LANGS = {"English": "en", "Русский": "ru", "Қазақша": "kz"}
+brand_slot = st.sidebar.empty()
 code = LANGS[st.sidebar.radio("Language / Язык / Тіл", list(LANGS))]
-L = T[code]
+L = {**T[code], **EXTRA[code]}
+brand_slot.markdown(f"<div class='side-brand'><img src='data:image/png;base64,{SEAL}'/><div>{L['title']}</div></div>", unsafe_allow_html=True)
 page = st.sidebar.radio("▦", L["pages"], label_visibility="collapsed")
 P = L["pages"]
 dec = (lambda s: s.replace(".", ",")) if code in ("ru", "kz") else (lambda s: s)
@@ -169,23 +228,21 @@ if "salt" not in st.session_state:
     st.session_state.salt = secrets.token_hex(8)
 lib = st.session_state.lib
 
-st.markdown(f"<div class='kicker'>{L['kicker']}</div>", unsafe_allow_html=True)
 
 # ================================================================== overview
 if page == P[0]:
-    st.title(L["title"]); st.write(L["intro"])
+    st.markdown(f"<div class='hero'><img class='seal' src='data:image/png;base64,{SEAL}'/><div class='kick'>{L['kicker']}</div><div class='hero-title'>{L['title']}</div><p>{L['intro']}</p></div>", unsafe_allow_html=True)
     st.subheader(L["how_h"])
     for i, h in enumerate(L["how"], 1):
         st.markdown(f"<div class='card'><b style='color:{AI}'>{i}</b>&nbsp;&nbsp;{h}</div>", unsafe_allow_html=True)
     st.info(L["privacy"])
     st.subheader(L["principles_h"])
-    for i, p in enumerate(L["principles"], 1):
-        st.markdown(f"**{i}.** {p}")
+    st.markdown("".join(f"<div class='pr'><div class='n'>{i}</div><div>{p}</div></div>" for i, p in enumerate(L["principles"], 1)), unsafe_allow_html=True)
     st.markdown(f"<div class='quote'>“{L['quote']}”</div><div class='by'>{L['quote_by']}</div>", unsafe_allow_html=True)
 
 # ================================================================== library
 elif page == P[1]:
-    st.title(L["lib_h"])
+    band(L["lib_h"])
     c1, c2, c3 = st.columns([1, 1, 1])
     if c1.button(L["demo_btn"]):
         st.session_state.lib = E.demo_library(); lib = st.session_state.lib
@@ -254,21 +311,44 @@ elif page == P[1]:
 
 # ================================================================== analysis
 elif page == P[2]:
-    st.title(L["an_h"])
+    band(L["an_h"])
     if not lib:
         st.info(L["an_empty"])
     else:
         fl = E.flags(lib); C = L["cols"]
         st.subheader(L["st_h"])
-        show = pd.DataFrame({C["course"]: fl.course, C["stream"]: fl.stream, "n": fl.n, C["mean"]: fl["mean"].round(1), C["sd"]: fl.sd.round(1), C["s90"]: fl.s90.round(0),
-                             C["rnd"]: fl.rnd.round(0), C["r12"]: fl.r12.round(2), C["rel"]: fl.rel.round(2), C["flags"]: fl["n_flags"], C["rule15"]: fl.rule15.map({True: "✓", False: ""})})
+        F = lambda ser, nd: ser.map(lambda v: fmt(float(v), nd))
+        show = pd.DataFrame({C["course"]: fl.course, C["stream"]: fl.stream, "n": fl.n, C["mean"]: F(fl["mean"], 1), C["sd"]: F(fl.sd, 1), C["s90"]: F(fl.s90, 0),
+                             C["rnd"]: F(fl.rnd, 0), C["r12"]: F(fl.r12, 2), C["rel"]: F(fl.rel, 2), C["flags"]: fl["n_flags"], C["rule15"]: fl.rule15.map({True: "✓", False: ""})})
         st.dataframe(show.style.apply(lambda col: [f"color:{BEN};font-weight:700" if v >= 2 else "" for v in col], subset=[C["flags"]]), width="stretch", hide_index=True)
         st.caption(f"{L['median']}: {fmt(fl.attrs['median90'], 1)}%. {L['st_note']}")
         if fl.small.any(): st.caption(L["small"])
+        hm = pd.DataFrame({"c": fl.course, "s": fl.stream.astype(str), "f": fl["n_flags"]})
+        base = alt.Chart(hm, title=L["map_h"]).encode(x=alt.X("s:N", title=L["stream"]), y=alt.Y("c:N", title=None))
+        chart((base.mark_rect(stroke="#FFFFFF", strokeWidth=2).encode(color=alt.Color("f:Q", title=L["flags"], scale=alt.Scale(domain=[0, 5], range=["#EBF6F7", "#165E83", "#8F2E14"]))) +
+               base.mark_text(fontSize=15, fontWeight="bold").encode(text="f:Q", color=alt.condition("datum.f >= 2", alt.value("#FFFFFF"), alt.value(INK)))).properties(height=48 * fl.course.nunique()), h=48 * fl.course.nunique() + 110)
+        st.subheader(L["dist_h"])
+        tabs = st.tabs(list(lib))
+        for tab, (cname, c) in zip(tabs, lib.items()):
+            with tab:
+                d = c["data"].melt(id_vars=["student", "stream"], value_vars=["R1", "R2"], var_name="m", value_name="v").dropna(subset=["v"])
+                d["k"] = np.where(E.is_round(d["v"].to_numpy()), L["rnd"][1], L["rnd"][0])
+                panels = []
+                for m in ("R1", "R2"):
+                    dm = d[d["m"] == m]
+                    if dm.empty:
+                        continue
+                    pts = alt.Chart(dm, title=f"{L['module']} {m[-1]}").mark_point(filled=True, size=46, opacity=.8).encode(
+                        x=alt.X("v:Q", title=L["points"], scale=alt.Scale(domain=[50, 100], zero=False)), y=alt.Y("stream:N", title=None), yOffset=alt.YOffset("jit:Q"),
+                        color=alt.Color("k:N", title=None, scale=alt.Scale(domain=L["rnd"], range=[AI, BEN])), tooltip=["student", "v"]).transform_calculate(jit="random()")
+                    rules = alt.Chart(pd.DataFrame({"b": [85, 90, 95]})).mark_rule(strokeDash=[4, 3], color="#C39143").encode(x=alt.X("b:Q", scale=alt.Scale(domain=[50, 100])))
+                    panels.append((rules + pts).properties(height=70 * d["stream"].nunique() + 30, width=300))
+                chart(alt.hconcat(*panels))
         cc = E.cross_courses(lib)
         if not cc.empty:
             st.subheader(L["cross_h"])
-            st.dataframe(cc.round(2).rename(columns={"a": "A", "b": "B", "gap5": "≥5, %"}), width="stretch", hide_index=True); st.caption(L["cross_note"])
+            st.dataframe(pd.DataFrame({"A": cc.a, "B": cc.b, "n": cc.n, "R1 A": F(cc.mean_a, 1), "R1 B": F(cc.mean_b, 1), "SD A": F(cc.sd_a, 1), "SD B": F(cc.sd_b, 1),
+                                       "≥5, %": F(cc.gap5, 0), "r": F(cc.r, 2)}), width="stretch", hide_index=True); st.caption(L["cross_note"])
         st.subheader(L["code_h"])
         rows = [{C["course"]: k, **{L["comp"][c]: ("✓" if v.get("coding", {}).get(c) else "–") for c in ("cw", "iw", "mc")}, L["share"]: fmt(E.share_without_criteria(v.get("coding", {}))),
                  L["req"]: fmt(E.required_for(90, E.share_without_criteria(v.get("coding", {}))), 1), L["ai_opt"]: v.get("ai", "–")} for k, v in lib.items()]
@@ -279,7 +359,7 @@ elif page == P[2]:
             st.caption(L["gpa_none"])
         else:
             near = gr[gr.near]
-            st.dataframe(pd.DataFrame({C["student"]: near.student, C["courses"]: near.courses.astype(int), C["gpa"]: near.gpa.round(2), C["exam_gpa"]: near.exam_gpa.round(2),
+            st.dataframe(pd.DataFrame({C["student"]: near.student, C["courses"]: near.courses.astype(int), C["gpa"]: near.gpa.map(lambda v: fmt(v)), C["exam_gpa"]: near.exam_gpa.map(lambda v: fmt(v)),
                                        C["disagree"]: near.disagree.map({True: "✓", False: ""})}), width="stretch", hide_index=True)
             st.caption(L["gpa_note"])
         a, b = st.columns(2)
@@ -289,7 +369,7 @@ elif page == P[2]:
 
 # ================================================================== tools
 elif page == P[3]:
-    st.title(L["g_h"]); st.caption(L["g_note"])
+    band(L["g_h"]); st.caption(L["g_note"])
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(f"**{L['m1']}**"); a1 = st.number_input(L["cw"], 0.0, 100.0, 80.0, 0.5, key="a1"); i1 = st.number_input(L["iw"], 0.0, 100.0, 76.0, 0.5, key="i1"); m1 = st.number_input(L["mc"], 0.0, 100.0, 82.0, 0.5, key="m1")
@@ -300,12 +380,17 @@ elif page == P[3]:
     t1, t2 = 0.3 * a1 + 0.7 * i1, 0.3 * a2 + 0.7 * i2; r1, r2 = (t1 + m1) / 2, (t2 + m2) / 2; adm = (r1 + r2) / 2; fin = 0.6 * adm + 0.4 * e
     lt, gp = ("FX", 0.0) if e < 50 else E.letter(fin)
     st.table(pd.DataFrame([(f"{L['cur']}, {L['m1']}", fmt(t1)), (f"{L['mod']}, {L['m1']}", fmt(r1)), (f"{L['cur']}, {L['m2']}", fmt(t2)), (f"{L['mod']}, {L['m2']}", fmt(r2)), (L["adm"], fmt(adm)), (L["fin"], fmt(fin))], columns=["", " "]).set_index(""))
+    cdf = pd.DataFrame({"c": L["comp4"], "v": [0.09 * (a1 + a2) / 2, 0.21 * (i1 + i2) / 2, 0.3 * (m1 + m2) / 2, 0.4 * e], "o": [1, 2, 3, 4]})
+    cdf["lab"] = cdf["v"].map(lambda x: fmt(x, 1))
+    bar = alt.Chart(cdf, title=L["contrib"]).encode(x=alt.X("sum(v):Q", stack="zero", title=None, scale=alt.Scale(domain=[0, 100])), order="o:Q")
+    chart((bar.mark_bar(height=38, stroke="#FFFFFF", strokeWidth=2).encode(color=alt.Color("c:N", title=None, sort=L["comp4"], scale=alt.Scale(domain=L["comp4"], range=["#9DC3D4", AI, TETSU, BEN])), tooltip=["c", "lab"])
+           + bar.mark_text(color="#FFFFFF", fontWeight="bold", dx=-22).encode(text="lab:N", x=alt.X("sum(v):Q", stack="zero"), detail="c:N")).properties(height=110))
     k1, k2, k3 = st.columns(3); k1.metric(L["fin"], fmt(fin)); k2.metric(L["letter"], lt); k3.metric(L["gp"], fmt(gp))
     for cond, msg in [(i1 < 50 or i2 < 50, L["gate_iw"]), (m1 < 50 or m2 < 50, L["gate_mc"]), (e < 50, L["gate_ex"])]:
         if cond: st.error(msg)
 
 elif page == P[4]:
-    st.title(L["s_h"]); st.write(L["s_q"])
+    band(L["s_h"]); st.write(L["s_q"])
     c1, c2, c3 = st.columns(3)
     cod = dict(cw=c1.checkbox(L["comp"]["cw"], False), iw=c2.checkbox(L["comp"]["iw"], True), mc=c3.checkbox(L["comp"]["mc"], False))
     s = E.share_without_criteria(cod); st.metric(L["s_val"], fmt(s))
@@ -314,9 +399,16 @@ elif page == P[4]:
     shares = sorted(set([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, round(s2, 2)]))
     tab = pd.DataFrame({f"{l} ({b})": [fmt(E.required_for(b, x), 1) for x in shares] for b, l in [(95, "A"), (90, "A-"), (85, "B+")]}, index=[fmt(x) for x in shares]).T
     st.subheader(L["s_tab"]); st.dataframe(tab, width="stretch")
+    xs = np.round(np.arange(0, 0.501, 0.025), 3)
+    cv = pd.DataFrame([(x, f"{l} ({b})", E.required_for(b, x)) for b, l in [(95, "A"), (90, "A-"), (85, "B+")] for x in xs], columns=["s", "l", "r"])
+    ln_ = alt.Chart(cv, title=L["req_curve"]).mark_line(strokeWidth=3).encode(x=alt.X("s:Q", title=L["share_lbl"]), y=alt.Y("r:Q", title=L["points"], scale=alt.Scale(domain=[76, 96])),
+        color=alt.Color("l:N", title=L["letter_lbl"], scale=alt.Scale(range=[TETSU, AI, "#C39143"])))
+    chart(ln_ + alt.Chart(pd.DataFrame({"x": [s2]})).mark_rule(color=BEN, strokeWidth=2).encode(x="x:Q") +
+          alt.Chart(pd.DataFrame({"x": [0.2]})).mark_rule(color=RIK, strokeDash=[5, 4]).encode(x="x:Q"))
+
 
 elif page == P[5]:
-    st.title(L["r_h"])
+    band(L["r_h"])
     title = st.text_input(L["r_title"], "Essay")
     st.markdown(f"**{L['r_levels']}**")
     cols = st.columns(5); defaults = [100, 80, 60, 40, 0]
@@ -335,7 +427,7 @@ elif page == P[5]:
     st.download_button(L["r_dl"], E.rubric_docx(title, ed, L["lv"], shares), "rubric.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
 elif page == P[6]:
-    st.title(L["b_h"])
+    band(L["b_h"])
     c1, c2, c3, c4 = st.columns(4)
     mu = c1.number_input(L["b_mean"], 50.0, 100.0, 86.0, 0.5); sd = c2.number_input(L["b_sd"], 1.0, 20.0, 6.0, 0.5)
     rel = c3.slider(L["b_rel"], 0.3, 0.95, 0.6, 0.05); bound = c4.number_input(L["b_bound"], 50.0, 100.0, 90.0, 1.0)
@@ -345,9 +437,15 @@ elif page == P[6]:
     grid = [0.5, 0.6, 0.7, 0.8, 0.9]
     st.dataframe(pd.DataFrame({L["b_rel"]: [fmt(r, 1) for r in grid], "%": [fmt(100 * np.arccos(np.sqrt(r)) / np.pi, 0) for r in grid]}).set_index(L["b_rel"]).T, width="stretch")
     st.caption(L["b_shep"])
+    grid2 = np.round(np.arange(0.3, 0.951, 0.05), 2)
+    rk = pd.DataFrame([(r, 100 * E.boundary_risk(mu, sd, r, bound, n=40_000)[0], L["sim"]) for r in grid2] + [(r, 100 * np.arccos(np.sqrt(r)) / np.pi, L["shep"]) for r in grid2], columns=["r", "w", "k"])
+    chart((alt.Chart(rk, title=L["risk_curve"]).mark_line(point=True, strokeWidth=3).encode(x=alt.X("r:Q", title=L["rel_lbl"]), y=alt.Y("w:Q", title=L["pct"]),
+           color=alt.Color("k:N", title=None, scale=alt.Scale(range=[AI, "#C39143"])), strokeDash=alt.StrokeDash("k:N", legend=None))
+           + alt.Chart(pd.DataFrame({"x": [rel]})).mark_rule(color=BEN, strokeWidth=2).encode(x="x:Q")).properties(height=300))
+
 
 elif page == P[7]:
-    st.title(L["ch_h"])
+    band(L["ch_h"])
     for head, items, key in [(L["ch_t"], L["ch_teacher"], "t"), (L["ch_c"], L["ch_comm"], "c")]:
         st.subheader(head)
         done = sum(st.checkbox(it, key=f"{key}{i}") for i, it in enumerate(items))

@@ -4,6 +4,7 @@ Electronic edition of the methodological handbook «Composing and Auditing the A
 
 - `app.py` is the interface (Streamlit)
 - `engine.py` holds the calculations, file reading and report building
+- `assets/` holds the artwork; `art_app.py` regenerates it
 - `.streamlit/config.toml` holds the colour theme
 
 Run locally with `pip install -r requirements.txt` and then `streamlit run app.py`.
