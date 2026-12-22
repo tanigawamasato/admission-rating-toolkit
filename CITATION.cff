@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating»"
+abstract: >-
+  A web application that turns the procedures of the methodological handbook
+  «Composing and Auditing the Admission Rating: Criterion-Referenced Course Assessment»
+  into calculations. It reads rating sheets (CSV, XLSX, DOCX, PDF) and syllabi,
+  audits admission ratings by stream (share of top grades, round numbers, spread,
+  agreement of modules, the same students across courses, students near the GPA
+  threshold), and issues a PDF report and an XLSX workbook. Tools: final grade
+  calculator, share of points without criteria, analytic rubric builder with export
+  to Word, simulation of misplaced decisions at a grade boundary, checklists.
+  Interface in English, Russian and Kazakh.
+authors:
+  - family-names: Kairolla
+    given-names: Adil
+    alias: "Кайролла Адиль Бауыржанович"
+    email: mst0.tanigawa@protonmail.com
+    affiliation: "Ablai Khan Kazakh University of International Relations and World Languages"
+version: 1.0.0
+date-released: 2026-12-22
+license: GPL-3.0-only
+repository-code: "https://github.com/tanigawamasato/admission-rating-toolkit"
+url: "https://kaminari-no-suiri.streamlit.app"
+keywords:
+  - higher education
+  - assessment
+  - admission rating
+  - criterion-referenced assessment
+  - grade inflation
+  - rubric
+  - Campbell's law
+  - Kazakhstan
+  - Streamlit
+references:
+  - type: book
+    title: "Composing and auditing the admission rating: Criterion-referenced course assessment"
+    notes: "Methodological handbook"
+    authors:
+      - family-names: Kairolla
+        given-names: A.
+      - family-names: Sultan
+        given-names: I.
+      - family-names: Sulimenko
+        given-names: A.
+      - family-names: Kablashimov
+        given-names: A.
+      - family-names: Erkembekov
+        given-names: B.
+    year: 2026
+    publisher:
+      name: "Ablai Khan Kazakh University of International Relations and World Languages"

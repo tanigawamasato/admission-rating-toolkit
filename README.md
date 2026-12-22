@@ -2,29 +2,39 @@
 
 Electronic edition of the methodological handbook «Composing and Auditing the Admission Rating: Criterion-Referenced Course Assessment» (Ablai Khan Kazakh University of International Relations and World Languages, 2026). English, Russian, Kazakh.
 
+Live application: https://kaminari-no-suiri.streamlit.app
+
+Author: **Adil Kairolla** (Кайролла Адиль Бауыржанович), Ablai Khan Kazakh University of International Relations and World Languages.
+Copyright © 2026 Adil Kairolla. Licensed under the GNU General Public License v3.0 (see `LICENSE`).
+
+## How to cite
+
+Use the «Cite this repository» button on GitHub, or the metadata in `CITATION.cff`. When the software is archived on Zenodo, cite the DOI of the version you used.
+
+Kairolla, A. (2026). *Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating»* (Version 1.0.0) [Computer software]. https://github.com/tanigawamasato/admission-rating-toolkit
+
+## What it does
+
+- **Course library**: upload rating sheets (CSV, XLSX, DOCX or PDF table) and, optionally, syllabi; map the columns once; names are replaced by codes.
+- **Analysis and report**: indicators and flags by stream, the same students across courses, students with a GPA around 3.5; PDF report and Excel workbook.
+- **Tools**: final grade calculator, share of points without criteria, rubric builder with export to Word, grades by chance at a boundary, checklists.
+- **Hints**: every section, field, indicator and table column has a hover hint; hints can be switched off.
+
+Data stay in the browser session and are not stored on the server.
+
 ## Structure
 
-- `app.py` is the interface (Streamlit): pages, navigation, widgets
-- `i18n.py` holds every text of the interface in three languages, including the passport of each section (purpose, procedure, how to read the result)
-- `ui.py` is the visual system: design tokens, stylesheet, the hero chart on the overview page, chart theme
-- `engine.py` holds the calculations, file reading and report building; it does not depend on Streamlit
-- `.streamlit/config.toml` holds the theme and registers IBM Plex Mono (SIL Open Font License) from `static/fonts`
-- `static/img/discharge.jpg` is the background; `assets/strike.json` is the discharge drawn on the overview page
+- `app.py`: interface (Streamlit): pages, navigation, widgets
+- `i18n.py`: every text of the interface in three languages, including the hover hints
+- `ui.py`: visual system: design tokens, stylesheet, chart theme
+- `engine.py`: calculations, file reading and report building; does not depend on Streamlit
+- `.streamlit/config.toml`: theme; fonts Noto Sans and Noto Sans Mono (SIL Open Font License) loaded from jsDelivr
+- `CITATION.cff`, `codemeta.json`: citation and archiving metadata (GitHub, Zenodo, Software Heritage)
 
 ## Design
 
-Campbell's law is drawn as an electric discharge: pressure placed on a quantitative indicator accumulates and discharges at threshold values. The background is a Lichtenberg figure grown by diffusion-limited aggregation (`art/dla.c`, rendered by `art/background.py`). The discharge on the overview page follows the dielectric breakdown model of Niemeyer, Pietronero and Wiesmann (1984) (`art/strike.py`) and ends on a lightning rod at the boundary of A- (90 points); the rod stands above the columns of students, so the discharge never reaches them. The audit is the rod: it does not remove the pressure on grading but conducts it into a documented review.
+The visual system joins two traditions. From Japan: the Digital Agency Design System (accessibility first; JIS X 8341-3:2016, WCAG 2.2), the Noto type family, traditional colour names and a kumiko lattice (asanoha) as the only ornament. From MIT: the core colours MIT red and silver gray and flush-left Swiss typography. MIT red sits next to the Japanese 臙脂 (enji) and the vermilion of the seal. No gradients; flat colour, hairline rules and generous space.
 
-Regenerate the artwork with:
+## Run locally
 
-```
-gcc -O3 -o dla art/dla.c -lm && ./dla 1400 90000 7 > tree.txt
-python3 art/background.py tree.txt static/img/discharge.jpg
-python3 art/strike.py assets/strike.json
-```
-
-`art_app.py` regenerates the seal.
-
-## Run
-
-`pip install -r requirements.txt`, then `streamlit run app.py`. Data stay in the browser session and are not stored on the server; reports are cached per library within the session.
+`pip install -r requirements.txt`, then `streamlit run app.py`.
