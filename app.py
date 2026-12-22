@@ -1,6 +1,6 @@
 """Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating».
 Interface layer (Streamlit). Calculations live in engine.py, texts in i18n.py, the visual system in ui.py.
-© 2026 Kairolla A. B. Licensed under the GNU General Public License v3.0."""
+© 2026 谷川正人. Licensed under the GNU General Public License v3.0."""
 import json
 import secrets
 

@@ -2,16 +2,18 @@
 
 Electronic edition of the methodological handbook «Composing and Auditing the Admission Rating: Criterion-Referenced Course Assessment» (Ablai Khan Kazakh University of International Relations and World Languages, 2026). English, Russian, Kazakh.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25516575.svg)](https://doi.org/10.5281/zenodo.25516575)
+
 Live application: https://kaminari-no-suiri.streamlit.app
 
-Author: **Adil Kairolla** (Кайролла Адиль Бауыржанович), Ablai Khan Kazakh University of International Relations and World Languages.
-Copyright © 2026 Adil Kairolla. Licensed under the GNU General Public License v3.0 (see `LICENSE`).
+Author: **谷川正人**, Ablai Khan Kazakh University of International Relations and World Languages.
+Copyright © 2026 谷川正人. Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## How to cite
 
-Use the «Cite this repository» button on GitHub, or the metadata in `CITATION.cff`. When the software is archived on Zenodo, cite the DOI of the version you used.
+Use the «Cite this repository» button on GitHub, or the metadata in `CITATION.cff`. The software is archived on Zenodo: DOI [10.5281/zenodo.25516575](https://doi.org/10.5281/zenodo.25516575) cites all versions; each version has its own DOI on the Zenodo page.
 
-Kairolla, A. (2026). *Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating»* (Version 1.0.0) [Computer software]. https://github.com/tanigawamasato/admission-rating-toolkit
+谷川正人 (2026). *Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating»* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25516575
 
 ## What it does
 

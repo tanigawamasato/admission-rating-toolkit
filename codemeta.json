@@ -3,7 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "Admission Rating Toolkit",
   "description": "Web application that turns the procedures of the methodological handbook «Composing and Auditing the Admission Rating: Criterion-Referenced Course Assessment» into calculations: audit of admission ratings by stream from rating sheets and syllabi, PDF report and XLSX workbook, final grade calculator, share of points without criteria, analytic rubric builder, simulation of misplaced decisions at a grade boundary, checklists. Interface in English, Russian and Kazakh.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "identifier": "https://doi.org/10.5281/zenodo.25516575",
   "dateCreated": "2026-12-20",
   "datePublished": "2026-12-22",
   "license": "https://spdx.org/licenses/GPL-3.0-only",
@@ -17,9 +18,8 @@
   "author": [
     {
       "@type": "Person",
-      "givenName": "Adil",
-      "familyName": "Kairolla",
-      "alternateName": "Кайролла Адиль Бауыржанович",
+      "givenName": "正人",
+      "familyName": "谷川",
       "email": "mst0.tanigawa@protonmail.com",
       "affiliation": {
         "@type": "Organization",
@@ -29,8 +29,8 @@
   ],
   "copyrightHolder": {
     "@type": "Person",
-    "givenName": "Adil",
-    "familyName": "Kairolla"
+    "givenName": "正人",
+    "familyName": "谷川"
   },
   "copyrightYear": 2026,
   "developmentStatus": "active"
