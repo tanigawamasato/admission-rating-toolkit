@@ -240,7 +240,7 @@ UI = {
                   ("Посчитать итоговую оценку", "Ввести баллы студента и получить итоговую оценку, букву и балл GPA.", "Открыть калькулятор"),
                   ("Составить рубрику", "Собрать таблицу критериев оценивания задания и скачать её в Word.", "Открыть конструктор")],
            privacy_h="Где хранятся данные",
-           foot="© 2026 谷川正人. Программа распространяется по лицензии GNU GPL 3.0. Исходный код: <a href='https://github.com/tanigawamasato/admission-rating-toolkit'>github.com/tanigawamasato/admission-rating-toolkit</a>. Архив и цитирование: <a href='https://doi.org/10.5281/zenodo.25516575'>doi.org/10.5281/zenodo.25516575</a>. При использовании ссылайтесь на программу и на методическое пособие."),
+           foot="© 2026 谷川正人. Программа распространяется по лицензии GNU GPL 3.0. Исходный код: <a href='https://github.com/tanigawamasato/admission-rating-toolkit' target='_blank' rel='noopener'>github.com/tanigawamasato/admission-rating-toolkit</a>. Архив и цитирование: <a href='https://doi.org/10.5281/zenodo.25516575' target='_blank' rel='noopener'>doi.org/10.5281/zenodo.25516575</a>. При использовании ссылайтесь на программу и на методическое пособие."),
 "en": dict(grp_start="Start", grp_audit="Audit", grp_tools="Tools", hints="Hints",
            nav=["Overview", "Library", "Analysis and report", "Final grade", "Points without criteria", "Rubric", "Grades by chance", "Checklists"],
            tiles_h="What would you like to do?",
@@ -249,7 +249,7 @@ UI = {
                   ("Calculate a final grade", "Enter a student's scores and get the final grade, the letter and the grade point.", "Open the calculator"),
                   ("Build a rubric", "Put together a table of assessment criteria for a task and download it in Word.", "Open the builder")],
            privacy_h="Where the data are kept",
-           foot="© 2026 谷川正人. The program is distributed under the GNU GPL 3.0 licence. Source code: <a href='https://github.com/tanigawamasato/admission-rating-toolkit'>github.com/tanigawamasato/admission-rating-toolkit</a>. Archive and citation: <a href='https://doi.org/10.5281/zenodo.25516575'>doi.org/10.5281/zenodo.25516575</a>. When you use it, cite the program and the methodological handbook."),
+           foot="© 2026 谷川正人. The program is distributed under the GNU GPL 3.0 licence. Source code: <a href='https://github.com/tanigawamasato/admission-rating-toolkit' target='_blank' rel='noopener'>github.com/tanigawamasato/admission-rating-toolkit</a>. Archive and citation: <a href='https://doi.org/10.5281/zenodo.25516575' target='_blank' rel='noopener'>doi.org/10.5281/zenodo.25516575</a>. When you use it, cite the program and the methodological handbook."),
 "kz": dict(grp_start="Басы", grp_audit="Аудит", grp_tools="Құралдар", hints="Кеңестер",
            nav=["Шолу", "Кітапхана", "Талдау және есеп", "Қорытынды баға", "Критерийсіз баллдар", "Рубрика", "Кездейсоқ бағалар", "Бақылау парақтары"],
            tiles_h="Не істегіңіз келеді?",
@@ -258,7 +258,7 @@ UI = {
                   ("Қорытынды бағаны есептеу", "Студенттің баллдарын енгізіп, қорытынды бағаны, әріпті және GPA балын алу.", "Калькуляторды ашу"),
                   ("Рубрика құрастыру", "Тапсырманы бағалау критерийлерінің кестесін құрастырып, Word-қа жүктеу.", "Құрастырғышты ашу")],
            privacy_h="Деректер қайда сақталады",
-           foot="© 2026 谷川正人. Бағдарлама GNU GPL 3.0 лицензиясы бойынша таратылады. Бастапқы код: <a href='https://github.com/tanigawamasato/admission-rating-toolkit'>github.com/tanigawamasato/admission-rating-toolkit</a>. Мұрағат және дәйексөз: <a href='https://doi.org/10.5281/zenodo.25516575'>doi.org/10.5281/zenodo.25516575</a>. Пайдаланған кезде бағдарламаға және әдістемелік құралға сілтеме жасаңыз."),
+           foot="© 2026 谷川正人. Бағдарлама GNU GPL 3.0 лицензиясы бойынша таратылады. Бастапқы код: <a href='https://github.com/tanigawamasato/admission-rating-toolkit' target='_blank' rel='noopener'>github.com/tanigawamasato/admission-rating-toolkit</a>. Мұрағат және дәйексөз: <a href='https://doi.org/10.5281/zenodo.25516575' target='_blank' rel='noopener'>doi.org/10.5281/zenodo.25516575</a>. Пайдаланған кезде бағдарламаға және әдістемелік құралға сілтеме жасаңыз."),
 }
 
 # ------------------------------------------------------------------ hints shown on hover when «Hints» is on
