@@ -6,12 +6,12 @@ Electronic edition of the methodological handbook «Composing and Auditing the A
 
 Live application: https://kaminari-no-suiri.streamlit.app
 
-Author: **谷川正人**, Ablai Khan Kazakh University of International Relations and World Languages.
+Author: **谷川正人** (ORCID [0009-0002-4143-4799](https://orcid.org/0009-0002-4143-4799)), Ablai Khan Kazakh University of International Relations and World Languages.
 Copyright © 2026 谷川正人. Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 
 ## How to cite
 
-Use the «Cite this repository» button on GitHub, or the metadata in `CITATION.cff`. The software is archived on Zenodo: DOI [10.5281/zenodo.25516575](https://doi.org/10.5281/zenodo.25516575) cites all versions; each version has its own DOI on the Zenodo page.
+Use the «Cite this repository» button on GitHub, or the metadata in `CITATION.cff`. The software is archived on Zenodo: DOI [10.5281/zenodo.25516575](https://doi.org/10.5281/zenodo.25516575) cites all versions; each version has its own DOI on the Zenodo page. Version 1.0.1 is preserved in Software Heritage as `swh:1:dir:46bfd01b6fb2743380ed802e9cfdf22539d04fc6`.
 
 谷川正人 (2026). *Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating»* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25516575
 

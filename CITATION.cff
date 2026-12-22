@@ -15,6 +15,7 @@ abstract: >-
 authors:
   - family-names: "谷川"
     given-names: "正人"
+    orcid: "https://orcid.org/0009-0002-4143-4799"
     email: mst0.tanigawa@protonmail.com
     affiliation: "Ablai Khan Kazakh University of International Relations and World Languages"
 version: 1.0.1
