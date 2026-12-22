@@ -13,182 +13,22 @@ import ui as U
 
 st.set_page_config(page_title="Admission Rating Toolkit", page_icon="seal.png", layout="wide", initial_sidebar_state="collapsed")
 U.stylesheet()
-INK, AI, TETSU, BEN, SHU, KIN, RIK = U.SUMI, U.AI, U.KON, U.SHU, U.SHU, U.KIN, "#8A8F86"
+INK, AI, TETSU, BEN, SHU, KIN, RIK = U.INK, U.AI, U.KON, U.SHU, U.SHU, U.KIN, "#8A8F86"
 PAL = U.PAL
 chart = U.chart
 SEAL = U.b64("seal.png")
 
-T = {
-"en": dict(
- pages=["Overview", "Course library", "Analysis and report", "Final grade", "Share without criteria", "Rubric builder", "Boundary risk", "Checklists"],
- kicker="Electronic edition of the methodological handbook", title="Admission Rating Toolkit",
- intro="The toolkit turns the procedures of the handbook «Composing and Auditing the Admission Rating» into calculations. A teacher or a department adds courses to a temporary library by uploading rating sheets and syllabi, runs the audit for all courses at once and downloads a report in PDF and a workbook in XLSX.",
- how_h="How to use", how=["Course library: upload a rating sheet (CSV, XLSX, DOCX or PDF table) and, optionally, the syllabus of each course. Map the columns once, confirm the coding of the syllabus and add the course.", "Analysis and report: indicators by stream, flags, comparison of the same students across courses, review of students near the GPA threshold, PDF and XLSX downloads.", "Tools: final grade, share of points without criteria, rubric builder with export to Word, risk of misplaced decisions at a boundary, checklists."],
- privacy="Data stay in your browser session and are not stored on the server. Names can be replaced by codes on upload; the same name receives the same code in every course of the session, so students remain comparable across courses. Save the library to a file to continue later.",
- principles_h="Seven principles of a measuring rating",
- principles=["Every point of the admission rating is awarded against a written criterion.", "Compliance is a condition of admission, not a source of points.", "Midterm control is described as fully as the examination.", "Rubric levels convert into points by a fixed rule.", "Formative feedback stays separate from summative points.", "The use of artificial intelligence is either assessed or excluded.", "A decision at a threshold rests on more than one measure."],
- quote="The more any quantitative social indicator is used for social decision-making, the more subject it will be to corruption pressures and the more apt it will be to distort and corrupt the social processes it is intended to monitor.", quote_by="D.T. Campbell (1979, p. 85)",
- lib_h="Course library", add_h="Add a course", f_sheet="Rating sheet", f_syl="Syllabus (optional)", hdr_row="Header row in the file", preview="Preview",
- map_h="Columns", c_student="Student (name or ID)", c_stream="Stream or group", c_r1="First module rating R1", c_r2="Second module rating R2", c_exam="Examination", none="— not in the file —",
- stream_const="Stream name when the file has no stream column", anon="Replace names with codes", cname="Course name", credits="Credits",
- syl_h="Syllabus coding", syl_note="Suggested from the text of the syllabus. Confirm or correct each line: a component counts as documented when the syllabus describes criteria and levels for it.",
- comp={"cw": "Classroom work (15%)", "iw": "Independent work (35%)", "mc": "Midterm control (50%)"}, crit_yes="criteria documented", evidence="Evidence in the syllabus",
- ai_opt="Use of AI", ai_vals=["absent", "excluded", "permitted", "required", "required with verification", "mentioned"],
- add_btn="Add to library", added="Course added.", need_r1="Choose at least the column with R1.", in_lib="Courses in the library", remove="Remove", empty="The library is empty.",
- demo_btn="Load a demonstration library", save_btn="Save library (JSON)", load_lbl="Restore a saved library", loaded="Library restored.",
- an_h="Analysis and report", an_empty="Add at least one course to the library.", st_h="Indicators by stream", st_note="Thresholds: share at 90+ above the median of all streams by 15 points; more than a third round ratings; SD ≤ 3 with mean > 85; a fifth of the same students differ by ≥ 5 points in another course; R1–R2 correlation < 0.35. A flag is a reason for review, not a finding of error.",
- median="Median share of ratings at 90 and above", small="Streams with fewer than 15 students: read the individual ratings before any conclusion.",
- cross_h="Same students in two courses", cross_note="Pairs of courses that share at least five students. «≥5, %» is the share of shared students whose R1 differs by five points or more.",
- code_h="Composition of the admission rating by syllabus", share="Share without criteria", req="Achievement needed for A-",
- gpa_h="Students near the GPA threshold of 3.5", gpa_note="GPA over the courses of the library that have examination scores, weighted by credits, compared with the GPA of examination grades alone. Students within 0.25 of 3.5 are listed; a tick marks disagreement between the two measures.",
- gpa_none="No course in the library has examination scores yet, or no student is near the threshold.",
- dl_pdf="Download report (PDF)", dl_xlsx="Download workbook (XLSX)", building="Building the report…",
- cols=dict(course="Course", stream="Stream", mean="Mean R1", sd="SD R1", s90="90+ %", rnd="Round %", r12="R1–R2", rel="Reliability", flags="Flags", rule15="15% rule", student="Student", courses="Courses", gpa="GPA", exam_gpa="Exam GPA", disagree="Disagree"),
- g_h="Final grade", g_note="Current control = 0.3 × classroom work + 0.7 × independent work; module rating = (current + midterm) ÷ 2; admission rating = mean of the two module ratings; final grade = 0.6 × admission rating + 0.4 × examination.",
- m1="Module 1", m2="Module 2", cw="Classroom work", iw="Independent work", mc="Midterm control", ex="Examination", cur="Current control", mod="Module rating", adm="Admission rating", fin="Final grade", letter="Letter", gp="Grade point",
- gate_iw="Independent work below 50 bars the student from midterm control in this module.", gate_mc="Midterm control below 50: the module is not passed.", gate_ex="Examination below 50: the result is FX, re-sitting under the academic policy.",
- s_h="Share of points without criteria", s_q="Which components of the admission rating are awarded against written criteria?", s_val="Share without criteria", s_ok="Within the recommended limit of 0.2.", s_bad="Above the recommended limit of 0.2: revise the design.", s_tab="Achievement required for the upper letters", s_custom="Explore any share",
- r_h="Rubric builder", r_title="Title of the task", r_levels="Shares of the levels, %", r_crit="Criteria, weights and descriptors", r_student="Score one student", r_score="Score of the task", r_warn="Weights should add up to 100.", r_dl="Download rubric (Word)",
- lv=["Excellent", "Good", "Adequate", "Weak", "Absent"], crit_names=["Analysis of sources", "Verification of claims", "Argument and structure", "Language and referencing"], c_crit="Criterion", c_w="Weight", c_lvl="Level reached",
- b_h="Risk of misplaced decisions at a boundary", b_mean="Mean of ratings", b_sd="Spread of ratings (SD)", b_rel="Reliability", b_bound="Boundary", b_wrong="On the wrong side of the boundary", b_unearned="Of those above the boundary, not above it on the stable level",
- b_note="Simulation of 200,000 students with normally distributed stable levels and random parts; the estimates indicate an order of magnitude.", b_shep="Share on the wrong side of a boundary through the middle of the distribution (Sheppard, 1899)",
- ch_h="Checklists", ch_t="Teacher, before submitting a syllabus", ch_c="Academic committee, before approval", done="checked",
- ch_teacher=["Every component of the admission rating refers to stated learning outcomes.", "Every graded task has an analytic rubric with criteria and levels.", "Rubric levels convert into points by a fixed rule published in the syllabus.", "Midterm control is described by format, tasks, outcomes and rubric.", "Attendance and submission act as conditions and earn no points.", "The share of points without criteria does not exceed 0.2.", "The letter scale describes the outcomes of this course.", "The option for AI is stated for every task of independent work.", "The date by which feedback on each task is returned is stated."],
- ch_comm=["The letter scale and the rubrics describe the outcomes of the given course.", "Every component of the admission rating has documented criteria.", "The share of points without criteria stays within 0.2.", "Midterm control has a format, tasks and a rubric.", "The option for AI is stated and matches the outcomes of the course.", "The rule converting levels into points is the one adopted by the department.", "Feedback dates are stated and do not exceed two weeks.", "The syllabus carries the date and number of the minutes of approval."],
- rep=dict(rep_title="Audit of admission ratings", rep_kicker="Admission Rating Toolkit", rep_courses="Courses in the report", rep_streams="streams", rep_records="records", rep_credits="credits",
-  rep_privacy="Student identifiers in this report are codes generated in the session; the toolkit does not store data.", rep_flagnote="A flag is a reason for review and not a finding of error. The review changes the design of a course for the future; announced grades stand.",
-  rep_sum="Indicators and flags by stream", rep_sum_note="Median share of ratings at 90 and above across all streams: {m:.1f}%. Rows in red carry two or more flags.", c_course="Course", c_stream="Stream", c_mean="Mean R1", c_round="Round %", c_rel="Reliab.", c_flags="Flags",
-  rep_share="Share of the admission rating without criteria", rep_req="achievement needed for A-", rep_axis="Admission rating, points", rep_fig_note="Circles R1, squares R2; open red marks are whole or half points; dotted lines at 85, 90 and 95.", c_final="Final",
-  rep_cross="Same students in two courses", rep_cross_note="Pairs of courses that share at least five students; «≥5, %» is the share of shared students whose R1 differs by five points or more, r the correlation of their R1.",
-  rep_gpa="Students near the GPA threshold of 3.5", rep_gpa_note="GPA over the courses of the library with examination scores, weighted by credits, compared with the GPA of examination grades; ticks mark disagreement.", c_student="Student", c_courses="Courses", c_examgpa="Exam GPA", c_disagree="Disagree", rep_none="No student within 0.25 of 3.5.",
-  rep_method="Method and thresholds", rep_method_text=["Indicators are calculated on the first module rating R1, the agreement of R1 and R2 after the second module.", "A stream is flagged when its share of ratings at 90 and above exceeds the median of all streams by 15 points, when more than a third of its ratings are whole or half points, when its spread is 3 points or less with a mean above 85, when a fifth of the same students differ by five points or more in another course, and when the correlation of R1 and R2 is below 0.35.", "Reliability is estimated from the R1–R2 correlation by the Spearman–Brown relation. In streams of fewer than 15 students indicators are read together with individual ratings.", "Source: Kairolla, A., Sultan, I., Sulimenko, A., Kablashimov, A., & Erkembekov, B. (2026). Composing and auditing the admission rating: Criterion-referenced course assessment [Methodological handbook]. Ablai Khan Kazakh University of International Relations and World Languages."]),
-),
-"ru": dict(
- pages=["Обзор", "Библиотека дисциплин", "Анализ и отчёт", "Итоговая оценка", "Доля баллов без критериев", "Конструктор рубрики", "Риск у границы", "Контрольные листы"],
- kicker="Электронное издание методического пособия", title="Инструменты рейтинга допуска",
- intro="Инструменты превращают процедуры пособия «Составление и аудит рейтинга допуска» в расчёты. Преподаватель или кафедра добавляет дисциплины во временную библиотеку, загружая ведомости рейтингов и силлабусы, проводит аудит сразу по всем дисциплинам и скачивает отчёт в PDF и рабочую книгу в XLSX.",
- how_h="Как пользоваться", how=["Библиотека дисциплин: загрузите ведомость (CSV, XLSX, таблица DOCX или PDF) и при желании силлабус каждой дисциплины. Один раз сопоставьте столбцы, подтвердите кодирование силлабуса и добавьте дисциплину.", "Анализ и отчёт: показатели по потокам, флаги, сравнение одних и тех же студентов в разных дисциплинах, студенты у порога GPA, выгрузка PDF и XLSX.", "Инструменты: итоговая оценка, доля баллов без критериев, конструктор рубрики с выгрузкой в Word, риск ошибочных решений у границы, контрольные листы."],
- privacy="Данные остаются в сессии браузера и не сохраняются на сервере. Имена можно заменить кодами при загрузке; одно и то же имя получает один и тот же код во всех дисциплинах сессии, поэтому студенты остаются сопоставимыми. Чтобы продолжить позже, сохраните библиотеку в файл.",
- principles_h="Семь принципов измеряющего рейтинга",
- principles=["Каждый балл рейтинга допуска начисляется по письменному критерию.", "Исполнительность есть условие допуска, а не источник баллов.", "Рубежный контроль описывается так же полно, как экзамен.", "Уровни рубрики переводятся в баллы по фиксированному правилу.", "Формирующая обратная связь отделена от итоговых баллов.", "Использование искусственного интеллекта либо оценивается, либо исключается.", "Решение у порога опирается более чем на одно измерение."],
- quote="Чем шире количественный социальный показатель используется для принятия социальных решений, тем сильнее он подвержен давлению искажения и тем вероятнее он искажает и разрушает социальные процессы, которые призван отслеживать.", quote_by="Д.Т. Кэмпбелл (Campbell, 1979, p. 85), перевод авторов",
- lib_h="Библиотека дисциплин", add_h="Добавить дисциплину", f_sheet="Ведомость рейтингов", f_syl="Силлабус (необязательно)", hdr_row="Строка заголовков в файле", preview="Просмотр",
- map_h="Столбцы", c_student="Студент (ФИО или код)", c_stream="Поток или группа", c_r1="Рейтинг первого модуля R1", c_r2="Рейтинг второго модуля R2", c_exam="Экзамен", none="— нет в файле —",
- stream_const="Название потока, если в файле нет столбца потока", anon="Заменить имена кодами", cname="Название дисциплины", credits="Кредиты",
- syl_h="Кодирование силлабуса", syl_note="Предложено по тексту силлабуса. Подтвердите или исправьте каждую строку: составляющая считается документированной, если силлабус описывает для неё критерии и уровни.",
- comp={"cw": "Работа на занятиях (15%)", "iw": "Самостоятельная работа (35%)", "mc": "Рубежный контроль (50%)"}, crit_yes="критерии документированы", evidence="Фрагменты силлабуса",
- ai_opt="Использование ИИ", ai_vals=["absent", "excluded", "permitted", "required", "required with verification", "mentioned"],
- add_btn="Добавить в библиотеку", added="Дисциплина добавлена.", need_r1="Выберите хотя бы столбец с R1.", in_lib="Дисциплины в библиотеке", remove="Удалить", empty="Библиотека пуста.",
- demo_btn="Загрузить демонстрационную библиотеку", save_btn="Сохранить библиотеку (JSON)", load_lbl="Восстановить сохранённую библиотеку", loaded="Библиотека восстановлена.",
- an_h="Анализ и отчёт", an_empty="Добавьте в библиотеку хотя бы одну дисциплину.", st_h="Показатели по потокам", st_note="Пороги: доля 90+ выше медианы всех потоков на 15 пунктов; более трети круглых рейтингов; SD ≤ 3 при среднем > 85; пятая часть тех же студентов расходится на ≥ 5 баллов в другой дисциплине; корреляция R1–R2 < 0,35. Флаг есть повод для проверки, а не установленная ошибка.",
- median="Медиана доли рейтингов 90 и выше", small="Потоки менее 15 студентов: до любого вывода прочитайте отдельные рейтинги.",
- cross_h="Одни и те же студенты в двух дисциплинах", cross_note="Пары дисциплин, у которых не меньше пяти общих студентов. «≥5, %» есть доля общих студентов, чей R1 различается на пять баллов и более.",
- code_h="Состав рейтинга допуска по силлабусам", share="Доля без критериев", req="Достижение, нужное для A-",
- gpa_h="Студенты у порога GPA 3,5", gpa_note="GPA по дисциплинам библиотеки с экзаменационными баллами, взвешенный по кредитам, в сравнении с GPA только экзаменационных оценок. Показаны студенты в пределах 0,25 от 3,5; галочка отмечает расхождение двух измерений.",
- gpa_none="В библиотеке пока нет дисциплин с экзаменационными баллами либо нет студентов у порога.",
- dl_pdf="Скачать отчёт (PDF)", dl_xlsx="Скачать рабочую книгу (XLSX)", building="Отчёт формируется…",
- cols=dict(course="Дисциплина", stream="Поток", mean="Среднее R1", sd="SD R1", s90="90+ %", rnd="Круглые %", r12="R1–R2", rel="Надёжность", flags="Флаги", rule15="Правило 15%", student="Студент", courses="Дисциплин", gpa="GPA", exam_gpa="GPA экзаменов", disagree="Расхождение"),
- g_h="Итоговая оценка", g_note="Текущий контроль = 0,3 × работа на занятиях + 0,7 × самостоятельная работа; рейтинг модуля = (текущий + рубежный) ÷ 2; рейтинг допуска = среднее двух модулей; итоговая оценка = 0,6 × рейтинг допуска + 0,4 × экзамен.",
- m1="Модуль 1", m2="Модуль 2", cw="Работа на занятиях", iw="Самостоятельная работа", mc="Рубежный контроль", ex="Экзамен", cur="Текущий контроль", mod="Рейтинг модуля", adm="Рейтинг допуска", fin="Итоговая оценка", letter="Буква", gp="Балл GPA",
- gate_iw="Самостоятельная работа ниже 50 закрывает допуск к рубежному контролю в этом модуле.", gate_mc="Рубежный контроль ниже 50: модуль не сдан.", gate_ex="Экзамен ниже 50: результат FX, пересдача по академической политике.",
- s_h="Доля баллов без критериев", s_q="Какие составляющие рейтинга допуска оцениваются по письменным критериям?", s_val="Доля без критериев", s_ok="В пределах рекомендуемого порога 0,2.", s_bad="Выше рекомендуемого порога 0,2: устройство рейтинга следует пересмотреть.", s_tab="Достижение, необходимое для верхних букв", s_custom="Любая доля",
- r_h="Конструктор рубрики", r_title="Название задания", r_levels="Доли уровней, %", r_crit="Критерии, веса и дескрипторы", r_student="Оценить одного студента", r_score="Балл за задание", r_warn="Сумма весов должна быть равна 100.", r_dl="Скачать рубрику (Word)",
- lv=["Отлично", "Хорошо", "Достаточно", "Слабо", "Нет"], crit_names=["Анализ источников", "Проверка утверждений", "Аргументация и структура", "Язык и оформление ссылок"], c_crit="Критерий", c_w="Вес", c_lvl="Достигнутый уровень",
- b_h="Риск ошибочных решений у границы", b_mean="Среднее рейтингов", b_sd="Разброс рейтингов (SD)", b_rel="Надёжность", b_bound="Граница", b_wrong="По другую сторону границы", b_unearned="Из оказавшихся выше границы не выше неё по устойчивому уровню",
- b_note="Моделирование 200 000 студентов с нормально распределёнными устойчивым уровнем и случайной частью; оценки указывают на порядок величины.", b_shep="Доля по другую сторону границы, проходящей через середину распределения (Sheppard, 1899)",
- ch_h="Контрольные листы", ch_t="Преподаватель перед сдачей силлабуса", ch_c="Академический комитет перед утверждением", done="отмечено",
- ch_teacher=["Каждая составляющая рейтинга допуска относится к заявленным результатам обучения.", "У каждого оцениваемого задания есть аналитическая рубрика с критериями и уровнями.", "Уровни рубрики переводятся в баллы по фиксированному правилу, опубликованному в силлабусе.", "Рубежный контроль описан форматом, заданиями, результатами и рубрикой.", "Посещаемость и сдача работ являются условиями и не дают баллов.", "Доля баллов без критериев не превышает 0,2.", "Буквенная шкала описывает результаты этой дисциплины.", "Для каждого задания самостоятельной работы указан вариант для ИИ.", "Указан срок возврата обратной связи по каждому заданию."],
- ch_comm=["Буквенная шкала и рубрики описывают результаты данной дисциплины.", "У каждой составляющей рейтинга допуска есть документированные критерии.", "Доля баллов без критериев остаётся в пределах 0,2.", "У рубежного контроля есть формат, задания и рубрика.", "Вариант для ИИ указан и соответствует результатам дисциплины.", "Правило перевода уровней в баллы совпадает с принятым на кафедре.", "Сроки обратной связи указаны и не превышают двух недель.", "В силлабусе указаны дата и номер протокола утверждения."],
- rep=dict(rep_title="Аудит рейтингов допуска", rep_kicker="Инструменты рейтинга допуска", rep_courses="Дисциплины в отчёте", rep_streams="потоков", rep_records="записей", rep_credits="кредитов",
-  rep_privacy="Идентификаторы студентов в отчёте являются кодами, созданными в сессии; инструменты не хранят данные.", rep_flagnote="Флаг есть повод для проверки, а не установленная ошибка. Проверка меняет устройство дисциплины на будущее; объявленные оценки остаются в силе.",
-  rep_sum="Показатели и флаги по потокам", rep_sum_note="Медиана доли рейтингов 90 и выше по всем потокам: {m:.1f}%. Строки красным содержат два флага и более.", c_course="Дисциплина", c_stream="Поток", c_mean="Среднее R1", c_round="Круглые %", c_rel="Надёжн.", c_flags="Флаги",
-  rep_share="Доля рейтинга допуска без критериев", rep_req="достижение, нужное для A-", rep_axis="Рейтинг допуска, баллы", rep_fig_note="Круги R1, квадраты R2; полые красные метки означают целые или половинные баллы; пунктир на 85, 90 и 95.", c_final="Итог",
-  rep_cross="Одни и те же студенты в двух дисциплинах", rep_cross_note="Пары дисциплин с не менее чем пятью общими студентами; «≥5, %» есть доля общих студентов, чей R1 различается на пять баллов и более, r есть корреляция их R1.",
-  rep_gpa="Студенты у порога GPA 3,5", rep_gpa_note="GPA по дисциплинам библиотеки с экзаменационными баллами, взвешенный по кредитам, в сравнении с GPA экзаменационных оценок; галочки отмечают расхождение.", c_student="Студент", c_courses="Дисциплин", c_examgpa="GPA экзаменов", c_disagree="Расхождение", rep_none="Нет студентов в пределах 0,25 от 3,5.",
-  rep_method="Метод и пороги", rep_method_text=["Показатели рассчитываются по рейтингу первого модуля R1, согласованность R1 и R2 после второго модуля.", "Поток отмечается флагом, если доля рейтингов 90 и выше превышает медиану всех потоков на 15 пунктов, если более трети рейтингов выставлены целыми или половинными баллами, если разброс составляет 3 балла и менее при среднем выше 85, если пятая часть тех же студентов расходится на пять баллов и более в другой дисциплине и если корреляция R1 и R2 ниже 0,35.", "Надёжность оценивается по корреляции R1 и R2 с поправкой Спирмена–Брауна. В потоках менее 15 студентов показатели читаются вместе с отдельными рейтингами.", "Источник: Kairolla, A., Sultan, I., Sulimenko, A., Kablashimov, A., & Erkembekov, B. (2026). Composing and auditing the admission rating: Criterion-referenced course assessment [Methodological handbook]. Ablai Khan Kazakh University of International Relations and World Languages."]),
-),
-"kz": dict(
- pages=["Шолу", "Пәндер кітапханасы", "Талдау және есеп", "Қорытынды баға", "Критерийсіз баллдар үлесі", "Рубрика құрастырғыш", "Шекарадағы тәуекел", "Бақылау парақтары"],
- kicker="Әдістемелік құралдың электрондық басылымы", title="Жіберу рейтингінің құралдары",
- intro="Құралдар «Жіберу рейтингін құрастыру және аудиттеу» құралының рәсімдерін есептеулерге айналдырады. Оқытушы немесе кафедра рейтинг ведомостары мен силлабустарды жүктеп, пәндерді уақытша кітапханаға қосады, барлық пән бойынша аудитті бірден жүргізеді және PDF есеп пен XLSX жұмыс кітабын жүктеп алады.",
- how_h="Қалай пайдалану керек", how=["Пәндер кітапханасы: рейтинг ведомосын (CSV, XLSX, DOCX немесе PDF кестесі) және қаласаңыз әр пәннің силлабусын жүктеңіз. Бағандарды бір рет сәйкестендіріп, силлабус кодтауын растаңыз және пәнді қосыңыз.", "Талдау және есеп: ағындар бойынша көрсеткіштер, белгілер, бір студенттерді әр пәнде салыстыру, GPA шегіндегі студенттер, PDF және XLSX жүктеу.", "Құралдар: қорытынды баға, критерийсіз баллдар үлесі, Word-қа шығаратын рубрика құрастырғыш, шекарадағы қате шешімдер тәуекелі, бақылау парақтары."],
- privacy="Деректер браузер сессиясында қалады және серверде сақталмайды. Жүктеу кезінде аты-жөндерді кодтармен ауыстыруға болады; бір аты-жөн сессияның барлық пәнінде бір кодқа ие болады, сондықтан студенттер салыстырмалы күйде қалады. Кейін жалғастыру үшін кітапхананы файлға сақтаңыз.",
- principles_h="Өлшейтін рейтингтің жеті қағидаты",
- principles=["Жіберу рейтингінің әр балы жазбаша критерий бойынша беріледі.", "Тәртіптілік балл көзі емес, жіберудің шарты болып табылады.", "Аралық бақылау емтихан сияқты толық сипатталады.", "Рубрика деңгейлері баллға тұрақты ереже бойынша айналады.", "Қалыптастырушы кері байланыс қорытынды баллдардан бөлек.", "Жасанды интеллектіні пайдалану не бағаланады, не алынып тасталады.", "Шектегі шешім бірнеше өлшемге сүйенеді."],
- quote="Сандық әлеуметтік көрсеткіш әлеуметтік шешімдер қабылдау үшін неғұрлым көп қолданылса, соғұрлым ол бұрмалау қысымына көбірек ұшырайды және өзі бақылауға тиіс әлеуметтік үдерістерді соғұрлым көбірек бұрмалайды.", quote_by="Д.Т. Кэмпбелл (Campbell, 1979, p. 85), авторлар аудармасы",
- lib_h="Пәндер кітапханасы", add_h="Пән қосу", f_sheet="Рейтинг ведомосы", f_syl="Силлабус (міндетті емес)", hdr_row="Файлдағы тақырып жолы", preview="Алдын ала қарау",
- map_h="Бағандар", c_student="Студент (аты-жөні немесе коды)", c_stream="Ағын немесе топ", c_r1="Бірінші модуль рейтингі R1", c_r2="Екінші модуль рейтингі R2", c_exam="Емтихан", none="— файлда жоқ —",
- stream_const="Файлда ағын бағаны болмаса, ағын атауы", anon="Аты-жөндерді кодтармен ауыстыру", cname="Пән атауы", credits="Кредиттер",
- syl_h="Силлабусты кодтау", syl_note="Силлабус мәтіні бойынша ұсынылды. Әр жолды растаңыз немесе түзетіңіз: силлабус құрамдас бөлік үшін критерийлер мен деңгейлерді сипаттаса, ол құжатталған болып саналады.",
- comp={"cw": "Сабақтағы жұмыс (15%)", "iw": "Өзіндік жұмыс (35%)", "mc": "Аралық бақылау (50%)"}, crit_yes="критерийлер құжатталған", evidence="Силлабустағы үзінділер",
- ai_opt="ЖИ пайдалану", ai_vals=["absent", "excluded", "permitted", "required", "required with verification", "mentioned"],
- add_btn="Кітапханаға қосу", added="Пән қосылды.", need_r1="Кем дегенде R1 бағанын таңдаңыз.", in_lib="Кітапханадағы пәндер", remove="Жою", empty="Кітапхана бос.",
- demo_btn="Демо кітапхананы жүктеу", save_btn="Кітапхананы сақтау (JSON)", load_lbl="Сақталған кітапхананы қалпына келтіру", loaded="Кітапхана қалпына келтірілді.",
- an_h="Талдау және есеп", an_empty="Кітапханаға кем дегенде бір пән қосыңыз.", st_h="Ағындар бойынша көрсеткіштер", st_note="Шектер: 90+ үлесі барлық ағындар медианасынан 15 пунктке жоғары; дөңгелек рейтингтер үштен бірінен көп; SD ≤ 3 және орташа > 85; сол студенттердің бестен бірі басқа пәнде ≥ 5 баллға алшақтайды; R1–R2 корреляциясы < 0,35. Белгі тексеруге себеп, анықталған қате емес.",
- median="90 және одан жоғары рейтингтер үлесінің медианасы", small="15 студенттен аз ағындар: кез келген қорытынды алдында жеке рейтингтерді қараңыз.",
- cross_h="Екі пәндегі бір студенттер", cross_note="Кем дегенде бес ортақ студенті бар пәндер жұптары. «≥5, %» дегеніміз R1-і бес балл немесе одан көп айырмашылығы бар ортақ студенттер үлесі.",
- code_h="Силлабустар бойынша жіберу рейтингінің құрамы", share="Критерийсіз үлес", req="A- үшін қажетті жетістік",
- gpa_h="GPA 3,5 шегіндегі студенттер", gpa_note="Емтихан баллдары бар кітапхана пәндері бойынша кредитпен өлшенген GPA тек емтихан бағаларының GPA-мен салыстырылады. 3,5-тен 0,25 шегіндегі студенттер көрсетілген; белгі екі өлшемнің алшақтығын білдіреді.",
- gpa_none="Кітапханада әзірге емтихан баллдары бар пән жоқ немесе шекке жақын студент жоқ.",
- dl_pdf="Есепті жүктеу (PDF)", dl_xlsx="Жұмыс кітабын жүктеу (XLSX)", building="Есеп дайындалуда…",
- cols=dict(course="Пән", stream="Ағын", mean="R1 орташа", sd="R1 SD", s90="90+ %", rnd="Дөңгелек %", r12="R1–R2", rel="Сенімділік", flags="Белгілер", rule15="15% ережесі", student="Студент", courses="Пәндер", gpa="GPA", exam_gpa="Емтихан GPA", disagree="Алшақтық"),
- g_h="Қорытынды баға", g_note="Ағымдағы бақылау = 0,3 × сабақтағы жұмыс + 0,7 × өзіндік жұмыс; модуль рейтингі = (ағымдағы + аралық) ÷ 2; жіберу рейтингі = екі модульдің орташасы; қорытынды баға = 0,6 × жіберу рейтингі + 0,4 × емтихан.",
- m1="1-модуль", m2="2-модуль", cw="Сабақтағы жұмыс", iw="Өзіндік жұмыс", mc="Аралық бақылау", ex="Емтихан", cur="Ағымдағы бақылау", mod="Модуль рейтингі", adm="Жіберу рейтингі", fin="Қорытынды баға", letter="Әріп", gp="GPA балы",
- gate_iw="Өзіндік жұмыс 50-ден төмен болса, осы модульде аралық бақылауға жіберілмейді.", gate_mc="Аралық бақылау 50-ден төмен: модуль тапсырылмаған.", gate_ex="Емтихан 50-ден төмен: нәтиже FX, академиялық саясат бойынша қайта тапсыру.",
- s_h="Критерийсіз баллдар үлесі", s_q="Жіберу рейтингінің қай құрамдас бөліктері жазбаша критерийлер бойынша бағаланады?", s_val="Критерийсіз үлес", s_ok="Ұсынылған 0,2 шегінде.", s_bad="Ұсынылған 0,2 шегінен жоғары: рейтинг құрылымын қайта қарау керек.", s_tab="Жоғарғы әріптерге қажетті жетістік", s_custom="Кез келген үлес",
- r_h="Рубрика құрастырғыш", r_title="Тапсырма атауы", r_levels="Деңгейлердің үлестері, %", r_crit="Критерийлер, салмақтар және дескрипторлар", r_student="Бір студентті бағалау", r_score="Тапсырма балы", r_warn="Салмақтардың қосындысы 100 болуы тиіс.", r_dl="Рубриканы жүктеу (Word)",
- lv=["Өте жақсы", "Жақсы", "Жеткілікті", "Әлсіз", "Жоқ"], crit_names=["Дереккөздерді талдау", "Тұжырымдарды тексеру", "Дәлелдеу және құрылым", "Тіл және сілтемелер"], c_crit="Критерий", c_w="Салмақ", c_lvl="Қол жеткізілген деңгей",
- b_h="Шекарадағы қате шешімдер тәуекелі", b_mean="Рейтингтердің орташасы", b_sd="Рейтингтердің шашырауы (SD)", b_rel="Сенімділік", b_bound="Шекара", b_wrong="Шекараның қате жағында", b_unearned="Шекарадан жоғары тұрғандардың тұрақты деңгейі бойынша жоғары емес үлесі",
- b_note="Тұрақты деңгейі мен кездейсоқ бөлігі қалыпты бөлінген 200 000 студентті модельдеу; бағалаулар шаманың ретін көрсетеді.", b_shep="Бөлінудің ортасы арқылы өтетін шекараның қате жағындағы үлес (Sheppard, 1899)",
- ch_h="Бақылау парақтары", ch_t="Оқытушы, силлабусты тапсырар алдында", ch_c="Академиялық комитет, бекітер алдында", done="белгіленді",
- ch_teacher=["Жіберу рейтингінің әр құрамдас бөлігі мәлімделген оқыту нәтижелеріне қатысты.", "Әр бағаланатын тапсырманың критерийлері мен деңгейлері бар аналитикалық рубрикасы бар.", "Рубрика деңгейлері силлабуста жарияланған тұрақты ереже бойынша баллға айналады.", "Аралық бақылау форматымен, тапсырмаларымен, нәтижелерімен және рубрикасымен сипатталған.", "Сабаққа қатысу мен жұмыстарды тапсыру шарт болып табылады және балл бермейді.", "Критерийсіз баллдардың үлесі 0,2-ден аспайды.", "Әріптік шкала осы пәннің нәтижелерін сипаттайды.", "Өзіндік жұмыстың әр тапсырмасы үшін ЖИ нұсқасы көрсетілген.", "Әр тапсырма бойынша кері байланысты қайтару мерзімі көрсетілген."],
- ch_comm=["Әріптік шкала мен рубрикалар осы пәннің нәтижелерін сипаттайды.", "Жіберу рейтингінің әр құрамдас бөлігінің құжатталған критерийлері бар.", "Критерийсіз баллдардың үлесі 0,2 шегінде.", "Аралық бақылаудың форматы, тапсырмалары және рубрикасы бар.", "ЖИ нұсқасы көрсетілген және пәннің нәтижелеріне сәйкес келеді.", "Деңгейлерді баллға айналдыру ережесі кафедрада қабылданған ережемен сәйкес.", "Кері байланыс мерзімдері көрсетілген және екі аптадан аспайды.", "Силлабуста бекіту хаттамасының күні мен нөмірі көрсетілген."],
- rep=dict(rep_title="Жіберу рейтингтерінің аудиті", rep_kicker="Жіберу рейтингінің құралдары", rep_courses="Есептегі пәндер", rep_streams="ағын", rep_records="жазба", rep_credits="кредит",
-  rep_privacy="Есептегі студент идентификаторлары сессияда жасалған кодтар; құралдар деректерді сақтамайды.", rep_flagnote="Белгі тексеруге себеп болып табылады, анықталған қате емес. Тексеру пәннің құрылымын болашаққа қарай өзгертеді; жарияланған бағалар өзгермейді.",
-  rep_sum="Ағындар бойынша көрсеткіштер мен белгілер", rep_sum_note="Барлық ағындар бойынша 90 және одан жоғары рейтингтер үлесінің медианасы: {m:.1f}%. Қызыл жолдарда екі немесе одан көп белгі бар.", c_course="Пән", c_stream="Ағын", c_mean="R1 орташа", c_round="Дөңгелек %", c_rel="Сенімд.", c_flags="Белгілер",
-  rep_share="Жіберу рейтингінің критерийсіз үлесі", rep_req="A- үшін қажетті жетістік", rep_axis="Жіберу рейтингі, балл", rep_fig_note="Шеңберлер R1, шаршылар R2; қызыл бос белгілер бүтін немесе жарты балл; нүктелі сызықтар 85, 90 және 95.", c_final="Қорытынды",
-  rep_cross="Екі пәндегі бір студенттер", rep_cross_note="Кем дегенде бес ортақ студенті бар пәндер жұптары; «≥5, %» дегеніміз R1-і бес балл немесе одан көп айырмашылығы бар ортақ студенттер үлесі, r олардың R1 корреляциясы.",
-  rep_gpa="GPA 3,5 шегіндегі студенттер", rep_gpa_note="Емтихан баллдары бар кітапхана пәндері бойынша кредитпен өлшенген GPA емтихан бағаларының GPA-мен салыстырылады; белгілер алшақтықты көрсетеді.", c_student="Студент", c_courses="Пәндер", c_examgpa="Емтихан GPA", c_disagree="Алшақтық", rep_none="3,5-тен 0,25 шегінде студент жоқ.",
-  rep_method="Әдіс және шектер", rep_method_text=["Көрсеткіштер бірінші модуль рейтингі R1 бойынша, R1 мен R2 келісімі екінші модульден кейін есептеледі.", "Ағын белгіленеді, егер 90 және одан жоғары рейтингтер үлесі барлық ағындар медианасынан 15 пунктке асса, рейтингтердің үштен бірінен көбі бүтін немесе жарты баллмен қойылса, шашырау 3 балл немесе одан аз әрі орташа 85-тен жоғары болса, сол студенттердің бестен бірі басқа пәнде бес балл немесе одан көп алшақтаса және R1 мен R2 корреляциясы 0,35-тен төмен болса.", "Сенімділік R1–R2 корреляциясы бойынша Спирмен–Браун түзетуімен бағаланады. 15 студенттен аз ағындарда көрсеткіштер жеке рейтингтермен бірге оқылады.", "Дереккөз: Kairolla, A., Sultan, I., Sulimenko, A., Kablashimov, A., & Erkembekov, B. (2026). Composing and auditing the admission rating: Criterion-referenced course assessment [Methodological handbook]. Ablai Khan Kazakh University of International Relations and World Languages."]),
-),
-}
-EXTRA = {
- "en": dict(map_h="Flags by course and stream", dist_h="Ratings by stream", contrib="Contribution of each component to the final grade, points", req_curve="Achievement required for a letter as the share without criteria grows",
-            risk_curve="Share of students on the wrong side of the boundary by reliability", rnd=["computed", "whole or half point"], module="Module", points="Points", share_lbl="Share without criteria", rel_lbl="Reliability", pct="%", course="Course", stream="Stream", flags="Flags",
-            comp4=["Classroom work", "Independent work", "Midterm control", "Examination"], letter_lbl="Letter", sim="simulation", shep="through the middle"),
- "ru": dict(map_h="Флаги по дисциплинам и потокам", dist_h="Рейтинги по потокам", contrib="Вклад каждой составляющей в итоговую оценку, баллы", req_curve="Достижение, необходимое для буквы, по мере роста доли без критериев",
-            risk_curve="Доля студентов по другую сторону границы в зависимости от надёжности", rnd=["вычисленный", "целый или половинный балл"], module="Модуль", points="Баллы", share_lbl="Доля без критериев", rel_lbl="Надёжность", pct="%", course="Дисциплина", stream="Поток", flags="Флаги",
-            comp4=["Работа на занятиях", "Самостоятельная работа", "Рубежный контроль", "Экзамен"], letter_lbl="Буква", sim="моделирование", shep="через середину"),
- "kz": dict(map_h="Пәндер мен ағындар бойынша белгілер", dist_h="Ағындар бойынша рейтингтер", contrib="Әр құрамдас бөліктің қорытынды бағаға үлесі, балл", req_curve="Критерийсіз үлес өскен сайын әріпке қажетті жетістік",
-            risk_curve="Сенімділікке байланысты шекараның қате жағындағы студенттер үлесі", rnd=["есептелген", "бүтін немесе жарты балл"], module="Модуль", points="Балл", share_lbl="Критерийсіз үлес", rel_lbl="Сенімділік", pct="%", course="Пән", stream="Ағын", flags="Белгілер",
-            comp4=["Сабақтағы жұмыс", "Өзіндік жұмыс", "Аралық бақылау", "Емтихан"], letter_lbl="Әріп", sim="модельдеу", shep="ортасы арқылы"),
-}
-
-UI = {
- "en": dict(grp_audit="Audit", grp_tools="Tools", lang="Language",
-            nav=["Overview", "Library", "Analysis", "Final grade", "Points without criteria", "Rubric", "Boundary risk", "Checklists"],
-            hero_cap="Ratings R1 of the demonstration library: one dot per student in a course, stacked by whole points. Vermilion dots are ratings set as whole or half points. The lightning stroke marks the boundary of A- at 90.",
-            hero_cap_own="Ratings R1 of your library: {n} ratings in {k} course(s), one dot per student in a course. Vermilion dots are whole or half points. The lightning stroke marks the boundary of A- at 90."),
- "ru": dict(grp_audit="Аудит", grp_tools="Инструменты", lang="Язык",
-            nav=["Обзор", "Библиотека", "Анализ", "Итоговая оценка", "Баллы без критериев", "Рубрика", "Риск у границы", "Контрольные листы"],
-            hero_cap="Рейтинги R1 демонстрационной библиотеки: одна точка на студента в дисциплине, столбцы по целым баллам. Красные точки — рейтинги, выставленные целыми или половинными баллами. Молния отмечает границу A- на 90.",
-            hero_cap_own="Рейтинги R1 вашей библиотеки: {n} рейтингов в дисциплинах: {k}; одна точка на студента в дисциплине. Красные точки — целые или половинные баллы. Молния отмечает границу A- на 90."),
- "kz": dict(grp_audit="Аудит", grp_tools="Құралдар", lang="Тіл",
-            nav=["Шолу", "Кітапхана", "Талдау", "Қорытынды баға", "Критерийсіз баллдар", "Рубрика", "Шекара тәуекелі", "Бақылау парақтары"],
-            hero_cap="Демо кітапхананың R1 рейтингтері: бір нүкте — пәндегі бір студент, бағандар бүтін балл бойынша. Қызыл нүктелер — бүтін немесе жарты баллмен қойылған рейтингтер. Найзағай 90-дағы A- шекарасын белгілейді.",
-            hero_cap_own="Сіздің кітапханаңыздың R1 рейтингтері: {n} рейтинг, пәндер саны: {k}; бір нүкте — пәндегі бір студент. Қызыл нүктелер — бүтін немесе жарты балл. Найзағай 90-дағы A- шекарасын белгілейді."),
-}
+from i18n import T, EXTRA, UI, GUIDE, GUIDE_H
 LANGS = {"English": "en", "Русский": "ru", "Қазақша": "kz"}
 
 # ------------------------------------------------------------------ masthead: brand and language
 with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", key="mast"):
-    brand_slot = st.empty()
+    brand_slot = st.container(horizontal=True, vertical_alignment="center", width="content", key="brand")
     pick = st.segmented_control("Language / Язык / Тіл", list(LANGS), default="Русский", key="lang", label_visibility="collapsed")
 if pick:
     st.session_state.code = LANGS[pick]
 code = st.session_state.get("code", "ru")
 L = {**T[code], **EXTRA[code], **UI[code]}
-brand_slot.html(f"<div class='ar-brand'><img src='data:image/png;base64,{SEAL}' alt=''/><div><b>{L['title']}</b><span>{L['kicker']}</span></div></div>")
 P = L["pages"]
 dec = (lambda s: s.replace(".", ",")) if code in ("ru", "kz") else (lambda s: s)
 fmt = lambda x, nd=2: "–" if x is None or (isinstance(x, float) and np.isnan(x)) else dec(f"{x:.{nd}f}")
@@ -199,12 +39,30 @@ if "salt" not in st.session_state:
     st.session_state.salt = secrets.token_hex(8)
 
 
+GKEY = {"lib_h": "library", "an_h": "analysis", "g_h": "grade", "s_h": "share", "r_h": "rubric", "b_h": "boundary", "ch_h": "checklists"}
+
+
+def _head(title, group):
+    key = next(g for k, g in GKEY.items() if L[k] == title)
+    U.page_head(title, group, GUIDE[code][key], GUIDE_H[code])
+
+
 def head_audit(title):
-    U.page_head(title, L["grp_audit"])
+    _head(title, L["grp_audit"])
 
 
 def head_tools(title):
-    U.page_head(title, L["grp_tools"])
+    _head(title, L["grp_tools"])
+
+
+@st.cache_data(show_spinner=False)
+def report_pdf(lib, rep):
+    return E.pdf_report(lib, rep)
+
+
+@st.cache_data(show_spinner=False)
+def report_xlsx(lib):
+    return E.xlsx_export(lib)
 
 
 # ------------------------------------------------------------------ pages
@@ -213,13 +71,15 @@ def p_overview():
     lib = st.session_state.lib
     own = [v["data"]["R1"].dropna().to_numpy(float) for v in lib.values() if v.get("source") != "demo"]
     vals = np.concatenate(own) if own else None
-    U.hero(SEAL, L["kicker"], L["title"], L["intro"], L["hero_cap_own"].format(n=len(vals), k=len(own)) if own else L["hero_cap"], vals)
+    U.hero(L["title"], L["intro"], L["hero_cap_own"].format(n=len(vals), k=len(own)) if own else L["hero_cap"], vals)
     st.subheader(L["how_h"])
     st.html("<div class='ar-steps'>" + "".join(f"<div><b>{i}</b><p>{h}</p></div>" for i, h in enumerate(L["how"], 1)) + "</div>")
     st.html(f"<div class='ar-note'>{L['privacy']}</div>")
     st.subheader(L["principles_h"])
     st.html("".join(f"<div class='pr'><div class='n'>{i}</div><div>{p}</div></div>" for i, p in enumerate(L["principles"], 1)))
     st.html(f"<div class='quote'>“{L['quote']}”</div><div class='by'>{L['quote_by']}</div>")
+    st.subheader(L["about_h"])
+    st.html(f"<div class='ar-note'>{L['about']}</div>")
 
 
 def p_library():
@@ -348,8 +208,8 @@ def p_analysis():
             st.caption(L["gpa_note"])
         a, b = st.columns(2)
         with st.spinner(L["building"]):
-            a.download_button(L["dl_pdf"], E.pdf_report(lib, L["rep"]), "admission_rating_audit.pdf", "application/pdf", type="primary")
-            b.download_button(L["dl_xlsx"], E.xlsx_export(lib), "admission_rating_audit.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+            a.download_button(L["dl_pdf"], report_pdf(lib, L["rep"]), "admission_rating_audit.pdf", "application/pdf", type="primary")
+            b.download_button(L["dl_xlsx"], report_xlsx(lib), "admission_rating_audit.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 
@@ -449,12 +309,18 @@ FUNCS = [p_overview, p_library, p_analysis, p_grade, p_share, p_rubric, p_bounda
 PATHS = ["overview", "library", "analysis", "final-grade", "share-without-criteria", "rubric", "boundary-risk", "checklists"]
 PAGES = [st.Page(f, title=t, url_path=u, default=(i == 0)) for i, (f, t, u) in enumerate(zip(FUNCS, P, PATHS))]
 pg = st.navigation(PAGES, position="hidden")
-with st.container(horizontal=True, vertical_alignment="center", key="nav"):
-    for gkey, glabel, idx in [("grp0", "", (0,)), ("grp1", L["grp_audit"], (1, 2)), ("grp2", L["grp_tools"], range(3, 8))]:
-        with st.container(horizontal=True, vertical_alignment="center", width="content", key=gkey):
-            if glabel:
-                st.markdown(f"<div class='ar-grp'>{glabel}</div>", unsafe_allow_html=True, width="content")
-            for i in idx:
-                st.page_link(PAGES[i], label=L["nav"][i])
+with brand_slot:
+    st.html(f"<img src='data:image/png;base64,{SEAL}' alt=''/>", width="content")
+    with st.container(width="content", gap=None):
+        st.page_link(PAGES[0], label=L["title"])
+        st.html(f"<div class='ar-kick'>{L['kicker']}</div>", width="content")
+LW = max(len(L["grp_start"]), len(L["grp_audit"]), len(L["grp_tools"])) + 4
+with st.container(key="nav"):
+    for rkey, glabel, idx in [("row0", L["grp_start"], (0,)), ("row1", L["grp_audit"], (1, 2)), ("row2", L["grp_tools"], range(3, 8))]:
+        with st.container(horizontal=True, vertical_alignment="top", key=rkey):
+            st.html(U.leader(glabel, LW), width="content")
+            with st.container(horizontal=True, vertical_alignment="center", key=rkey + "links"):
+                for i in idx:
+                    st.page_link(PAGES[i], label=L["nav"][i])
 U.mark_active("" if pg.url_path in ("", PATHS[0]) else pg.url_path)
 pg.run()
