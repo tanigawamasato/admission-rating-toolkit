@@ -97,6 +97,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {{ outline: 3px solid
 .ar-hero {{ padding: 3rem 0 .6rem 0; }}
 .ar-hero h1 {{ font-size: clamp(2.3rem, 5vw, 4.2rem) !important; line-height: 1.04; margin: 0 0 1.3rem 0; max-width: 16ch; letter-spacing: -.035em; }}
 .ar-hero p {{ font-size: 1.15rem; line-height: 1.75; max-width: 64ch; margin: 0; }}
+.ar-hero p.ar-doi {{ font-size: 1rem; margin-top: 1rem; padding-left: .8rem; border-left: 4px solid var(--red); }}
+.ar-hero p.ar-doi a {{ color: var(--ai); font-family: {MONO}; }}
 .st-key-tiles {{ gap: 0 !important; border-top: 2px solid var(--sumi); margin-top: .6rem; }}
 .st-key-tiles [data-testid="stHorizontalBlock"] {{ align-items: stretch; }}
 .st-key-tiles [data-testid="stColumn"] > [data-testid="stVerticalBlock"],

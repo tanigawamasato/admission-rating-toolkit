@@ -232,7 +232,7 @@ EXTRA["kz"]["risk_curve"] = "Әр түрлі сенімділік кезінде
 
 # ------------------------------------------------------------------ navigation, overview, footer
 UI = {
-"ru": dict(grp_start="Начало", grp_audit="Аудит", grp_tools="Инструменты", hints="Подсказки",
+"ru": dict(doi_line="Программа зарегистрирована в научном архиве Zenodo", grp_start="Начало", grp_audit="Аудит", grp_tools="Инструменты", hints="Подсказки",
            nav=["Обзор", "Библиотека", "Анализ и отчёт", "Итоговая оценка", "Баллы без критериев", "Рубрика", "Случайные оценки", "Контрольные листы"],
            tiles_h="Что вы хотите сделать?",
            tiles=[("Проверить свои ведомости", "Загрузите ведомости рейтингов своих дисциплин: приложение покажет, где оценки распределены подозрительно.", "Перейти к загрузке"),
@@ -241,7 +241,7 @@ UI = {
                   ("Составить рубрику", "Собрать таблицу критериев оценивания задания и скачать её в Word.", "Открыть конструктор")],
            privacy_h="Где хранятся данные",
            foot="© 2026 谷川正人. Программа распространяется по лицензии GNU GPL 3.0. Исходный код: <a href='https://github.com/tanigawamasato/admission-rating-toolkit'>github.com/tanigawamasato/admission-rating-toolkit</a>. Архив и цитирование: <a href='https://doi.org/10.5281/zenodo.25516575'>doi.org/10.5281/zenodo.25516575</a>. При использовании ссылайтесь на программу и на методическое пособие."),
-"en": dict(grp_start="Start", grp_audit="Audit", grp_tools="Tools", hints="Hints",
+"en": dict(doi_line="The program is registered in the Zenodo research archive", grp_start="Start", grp_audit="Audit", grp_tools="Tools", hints="Hints",
            nav=["Overview", "Library", "Analysis and report", "Final grade", "Points without criteria", "Rubric", "Grades by chance", "Checklists"],
            tiles_h="What would you like to do?",
            tiles=[("Check your rating sheets", "Upload the rating sheets of your courses: the application shows where grades are distributed suspiciously.", "Go to upload"),
@@ -250,7 +250,7 @@ UI = {
                   ("Build a rubric", "Put together a table of assessment criteria for a task and download it in Word.", "Open the builder")],
            privacy_h="Where the data are kept",
            foot="© 2026 谷川正人. The program is distributed under the GNU GPL 3.0 licence. Source code: <a href='https://github.com/tanigawamasato/admission-rating-toolkit'>github.com/tanigawamasato/admission-rating-toolkit</a>. Archive and citation: <a href='https://doi.org/10.5281/zenodo.25516575'>doi.org/10.5281/zenodo.25516575</a>. When you use it, cite the program and the methodological handbook."),
-"kz": dict(grp_start="Басы", grp_audit="Аудит", grp_tools="Құралдар", hints="Кеңестер",
+"kz": dict(doi_line="Бағдарлама Zenodo ғылыми мұрағатында тіркелген", grp_start="Басы", grp_audit="Аудит", grp_tools="Құралдар", hints="Кеңестер",
            nav=["Шолу", "Кітапхана", "Талдау және есеп", "Қорытынды баға", "Критерийсіз баллдар", "Рубрика", "Кездейсоқ бағалар", "Бақылау парақтары"],
            tiles_h="Не істегіңіз келеді?",
            tiles=[("Өз ведомостарыңызды тексеру", "Пәндеріңіздің рейтинг ведомостарын жүктеңіз: қосымша бағалар күдікті бөлінген жерлерді көрсетеді.", "Жүктеуге өту"),

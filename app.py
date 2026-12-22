@@ -79,7 +79,8 @@ def open_demo():
 # ------------------------------------------------------------------ pages
 
 def p_overview():
-    st.html(f"<section class='ar-hero'><h1>{L['title']}</h1><p>{L['intro']}</p></section>")
+    st.html(f"<section class='ar-hero'><h1>{L['title']}</h1><p>{L['intro']}</p>"
+            f"<p class='ar-doi'>{L['doi_line']}: <a href='https://doi.org/10.5281/zenodo.25516575' target='_blank'>DOI 10.5281/zenodo.25516575</a></p></section>")
     st.subheader(L["tiles_h"])
     targets = [1, None, 3, 5]
     with st.container(key="tiles"):
