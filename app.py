@@ -9,8 +9,16 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import importlib
+
 import engine as E
+import i18n
 import ui as U
+
+# Streamlit Cloud reruns app.py after a push but keeps imported modules in memory; reload them so texts,
+# styles and calculations always match the code that is deployed.
+for _m in (E, i18n, U):
+    importlib.reload(_m)
 from i18n import T, EXTRA, UI, HINT
 
 st.set_page_config(page_title="Admission Rating Toolkit", page_icon="seal.png", layout="wide", initial_sidebar_state="collapsed")
