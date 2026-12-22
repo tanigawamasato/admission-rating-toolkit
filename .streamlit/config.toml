@@ -1,7 +1,14 @@
 [theme]
 base = "light"
-primaryColor = "#165E83"
-backgroundColor = "#FBFAF5"
-secondaryBackgroundColor = "#EBF6F7"
-textColor = "#2B2B2B"
-font = "serif"
+primaryColor = "#1B2A52"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F3EF"
+textColor = "#1F2330"
+font = "sans serif"
+baseRadius = "none"
+
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"

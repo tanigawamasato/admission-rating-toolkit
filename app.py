@@ -1,74 +1,22 @@
 """Admission Rating Toolkit: electronic edition of the handbook «Composing and Auditing the Admission Rating».
-Interface layer (Streamlit). All calculations live in engine.py."""
+Interface layer (Streamlit). Calculations live in engine.py, the visual system in ui.py."""
 import json
 import secrets
+
+import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
+
 import engine as E
+import ui as U
 
-st.set_page_config(page_title="Admission Rating Toolkit", page_icon="▦", layout="wide")
-INK, AI, TETSU, BEN, ODO, RIK, KIN, AIJ = "#2B2B2B", "#165E83", "#17184B", "#8F2E14", "#8A6420", "#888E7E", "#FBFAF5", "#EBF6F7"
-import base64, pathlib
-import altair as alt
-ASSETS = pathlib.Path(__file__).parent / "assets"
-
-
-@st.cache_resource
-def b64(name):
-    p = ASSETS / name
-    if not p.exists():
-        p = ASSETS.parent / name
-    return base64.b64encode(p.read_bytes()).decode()
-
-
-HERO, WAVE, FRET, SEAL = b64("hero.jpg"), b64("wave.png"), b64("fret.png"), b64("seal.png")
-st.markdown(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap');
-html, body, [class*="css"], .stMarkdown, p, li, label, input, textarea {{ font-family: 'Noto Sans', 'DejaVu Sans', Arial, sans-serif; }}
-html, body {{ font-size: 16px; line-height: 1.7; }}
-[data-testid="stAppViewContainer"] {{ background-color: {KIN}; background-image: url(data:image/png;base64,{WAVE}); background-size: 104px 52px; }}
-[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ background: rgba(251,250,245,.94); border: 1px solid #E3DCC8; border-top: 0; padding: 0 2.2rem 2.4rem 2.2rem !important; max-width: 1180px; box-shadow: none; }}
-[data-testid="stSidebar"] {{ background-color: {TETSU}; background-image: url(data:image/png;base64,{FRET}); background-size: 80px 80px; border-right: 3px solid #C39143; }}
-[data-testid="stSidebar"] * {{ color: #EEE8D8 !important; }}
-[data-testid="stSidebar"] [role="radiogroup"] label {{ padding: .28rem .4rem; border-bottom: 1px solid rgba(195,145,67,.18); }}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: rgba(195,145,67,.12); }}
-.side-brand {{ display: flex; align-items: center; gap: .7rem; margin: .2rem 0 1rem 0; }}
-.side-brand img {{ width: 46px; height: 46px; }}
-.side-brand div {{ font-family: 'Noto Serif', Georgia, serif; font-weight: 700; line-height: 1.25; font-size: .98rem; }}
-h1, h2, h3, .hero-title, .band-title {{ font-family: 'Noto Serif', Georgia, serif !important; color: {TETSU}; line-height: 1.35; }}
-h2, h3 {{ border-bottom: 1px solid #D9D3C3; padding-bottom: .25rem; margin-top: 1.4rem; }}
-.hero {{ position: relative; margin: 0 -2.2rem 1.6rem -2.2rem; min-height: 300px; background: {TETSU} url(data:image/jpeg;base64,{HERO}) right center / cover no-repeat; color: #F5F1E6; padding: 2.4rem 2.4rem 2rem 2.4rem; }}
-.hero .seal {{ width: 74px; height: 74px; margin-bottom: 1rem; }}
-.hero .kick {{ color: #D9AE62; letter-spacing: .24em; font-size: .78rem; font-weight: 700; text-transform: uppercase; }}
-.hero .hero-title {{ color: #FFFFFF !important; font-size: 2.35rem; font-weight: 700; margin: .25rem 0 .6rem 0; max-width: 34rem; }}
-.hero p {{ color: #E4E0D4; max-width: 36rem; font-size: 1rem; line-height: 1.65; }}
-.band {{ margin: 0 -2.2rem 1.4rem -2.2rem; height: 132px; background: {TETSU} url(data:image/jpeg;base64,{HERO}) right 30% / cover no-repeat; display: flex; align-items: flex-end; padding: 0 2.2rem 1.1rem 2.2rem; }}
-.band .band-title {{ color: #FFFFFF !important; font-size: 1.75rem; font-weight: 700; margin: 0; }}
-.band .kick {{ color: #D9AE62; letter-spacing: .2em; font-size: .72rem; font-weight: 700; text-transform: uppercase; margin-bottom: .2rem; }}
-.card {{ background: #FFFFFF; border: 1px solid #D6E2E7; border-left: 4px solid {AI}; padding: .9rem 1.1rem; margin: .35rem 0 .8rem 0; }}
-.pr {{ display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem; padding: .55rem 0; border-top: 1px solid #DDD6C4; }}
-.pr .n {{ font-family: 'Noto Serif', Georgia, serif; font-size: 1.6rem; font-weight: 700; color: {AI}; line-height: 1.1; }}
-.quote {{ color: {AI}; font-style: italic; font-family: 'Noto Serif', Georgia, serif; margin: 1rem 0 .2rem 1.2rem; border-left: 3px solid #C39143; padding-left: 1rem; }}
-.by {{ text-align: right; font-size: .9rem; margin-bottom: 1rem; }}
-.ev {{ background: #FFFFFF; border: 1px solid #E2D6BC; border-left: 3px solid #C39143; padding: .5rem .8rem; font-size: .9rem; margin: .2rem 0; }}
-div[data-testid="stMetric"] {{ background: #FFFFFF; border: 1px solid #D6E2E7; border-top: 3px solid {AI}; padding: .7rem 1rem; }}
-div[data-testid="stMetricValue"] {{ color: {TETSU}; font-family: 'Noto Serif', Georgia, serif; }}
-.stButton button, .stDownloadButton button {{ border-radius: 2px; border: 1px solid {AI}; }}
-[data-testid="stExpander"] {{ background: #FFFFFF; border-radius: 2px; }}
-</style>""", unsafe_allow_html=True)
-
-
-def band(title):
-    st.markdown(f"<div class='band'><div><div class='kick'>{L['kicker']}</div><div class='band-title'>{title}</div></div></div>", unsafe_allow_html=True)
-
-
-PAL = [AI, BEN, "#C39143", TETSU, "#6A8F6B", RIK]
-def chart(c, h=None):
-    c = c.configure_view(stroke=None).configure_axis(labelFont="Noto Sans", titleFont="Noto Sans", labelColor=INK, titleColor=INK, gridColor="#E6E1D3", domainColor="#9AA0A6") \
-        .configure_legend(labelFont="Noto Sans", titleFont="Noto Sans", orient="bottom").configure_title(font="Noto Serif", color=TETSU, anchor="start")
-    st.altair_chart(c, width="stretch", **({"height": h} if h else {}))
+st.set_page_config(page_title="Admission Rating Toolkit", page_icon="seal.png", layout="wide", initial_sidebar_state="collapsed")
+U.stylesheet()
+INK, AI, TETSU, BEN, SHU, KIN, RIK = U.SUMI, U.AI, U.KON, U.SHU, U.SHU, U.KIN, "#8A8F86"
+PAL = U.PAL
+chart = U.chart
+SEAL = U.b64("seal.png")
 
 T = {
 "en": dict(
@@ -215,12 +163,32 @@ EXTRA = {
             risk_curve="Сенімділікке байланысты шекараның қате жағындағы студенттер үлесі", rnd=["есептелген", "бүтін немесе жарты балл"], module="Модуль", points="Балл", share_lbl="Критерийсіз үлес", rel_lbl="Сенімділік", pct="%", course="Пән", stream="Ағын", flags="Белгілер",
             comp4=["Сабақтағы жұмыс", "Өзіндік жұмыс", "Аралық бақылау", "Емтихан"], letter_lbl="Әріп", sim="модельдеу", shep="ортасы арқылы"),
 }
+
+UI = {
+ "en": dict(grp_audit="Audit", grp_tools="Tools", lang="Language",
+            nav=["Overview", "Library", "Analysis", "Final grade", "Points without criteria", "Rubric", "Boundary risk", "Checklists"],
+            hero_cap="Ratings R1 of the demonstration library: one dot per student in a course, stacked by whole points. Vermilion dots are ratings set as whole or half points. The lightning stroke marks the boundary of A- at 90.",
+            hero_cap_own="Ratings R1 of your library: {n} ratings in {k} course(s), one dot per student in a course. Vermilion dots are whole or half points. The lightning stroke marks the boundary of A- at 90."),
+ "ru": dict(grp_audit="Аудит", grp_tools="Инструменты", lang="Язык",
+            nav=["Обзор", "Библиотека", "Анализ", "Итоговая оценка", "Баллы без критериев", "Рубрика", "Риск у границы", "Контрольные листы"],
+            hero_cap="Рейтинги R1 демонстрационной библиотеки: одна точка на студента в дисциплине, столбцы по целым баллам. Красные точки — рейтинги, выставленные целыми или половинными баллами. Молния отмечает границу A- на 90.",
+            hero_cap_own="Рейтинги R1 вашей библиотеки: {n} рейтингов в дисциплинах: {k}; одна точка на студента в дисциплине. Красные точки — целые или половинные баллы. Молния отмечает границу A- на 90."),
+ "kz": dict(grp_audit="Аудит", grp_tools="Құралдар", lang="Тіл",
+            nav=["Шолу", "Кітапхана", "Талдау", "Қорытынды баға", "Критерийсіз баллдар", "Рубрика", "Шекара тәуекелі", "Бақылау парақтары"],
+            hero_cap="Демо кітапхананың R1 рейтингтері: бір нүкте — пәндегі бір студент, бағандар бүтін балл бойынша. Қызыл нүктелер — бүтін немесе жарты баллмен қойылған рейтингтер. Найзағай 90-дағы A- шекарасын белгілейді.",
+            hero_cap_own="Сіздің кітапханаңыздың R1 рейтингтері: {n} рейтинг, пәндер саны: {k}; бір нүкте — пәндегі бір студент. Қызыл нүктелер — бүтін немесе жарты балл. Найзағай 90-дағы A- шекарасын белгілейді."),
+}
 LANGS = {"English": "en", "Русский": "ru", "Қазақша": "kz"}
-brand_slot = st.sidebar.empty()
-code = LANGS[st.sidebar.radio("Language / Язык / Тіл", list(LANGS))]
-L = {**T[code], **EXTRA[code]}
-brand_slot.markdown(f"<div class='side-brand'><img src='data:image/png;base64,{SEAL}'/><div>{L['title']}</div></div>", unsafe_allow_html=True)
-page = st.sidebar.radio("▦", L["pages"], label_visibility="collapsed")
+
+# ------------------------------------------------------------------ masthead: brand and language
+with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center", key="mast"):
+    brand_slot = st.empty()
+    pick = st.segmented_control("Language / Язык / Тіл", list(LANGS), default="Русский", key="lang", label_visibility="collapsed")
+if pick:
+    st.session_state.code = LANGS[pick]
+code = st.session_state.get("code", "ru")
+L = {**T[code], **EXTRA[code], **UI[code]}
+brand_slot.html(f"<div class='ar-brand'><img src='data:image/png;base64,{SEAL}' alt=''/><div><b>{L['title']}</b><span>{L['kicker']}</span></div></div>")
 P = L["pages"]
 dec = (lambda s: s.replace(".", ",")) if code in ("ru", "kz") else (lambda s: s)
 fmt = lambda x, nd=2: "–" if x is None or (isinstance(x, float) and np.isnan(x)) else dec(f"{x:.{nd}f}")
@@ -229,23 +197,34 @@ if "lib" not in st.session_state:
     st.session_state.lib = {}
 if "salt" not in st.session_state:
     st.session_state.salt = secrets.token_hex(8)
-lib = st.session_state.lib
 
 
-# ================================================================== overview
-if page == P[0]:
-    st.markdown(f"<div class='hero'><img class='seal' src='data:image/png;base64,{SEAL}'/><div class='kick'>{L['kicker']}</div><div class='hero-title'>{L['title']}</div><p>{L['intro']}</p></div>", unsafe_allow_html=True)
+def head_audit(title):
+    U.page_head(title, L["grp_audit"])
+
+
+def head_tools(title):
+    U.page_head(title, L["grp_tools"])
+
+
+# ------------------------------------------------------------------ pages
+
+def p_overview():
+    lib = st.session_state.lib
+    own = [v["data"]["R1"].dropna().to_numpy(float) for v in lib.values() if v.get("source") != "demo"]
+    vals = np.concatenate(own) if own else None
+    U.hero(SEAL, L["kicker"], L["title"], L["intro"], L["hero_cap_own"].format(n=len(vals), k=len(own)) if own else L["hero_cap"], vals)
     st.subheader(L["how_h"])
-    for i, h in enumerate(L["how"], 1):
-        st.markdown(f"<div class='card'><b style='color:{AI}'>{i}</b>&nbsp;&nbsp;{h}</div>", unsafe_allow_html=True)
-    st.info(L["privacy"])
+    st.html("<div class='ar-steps'>" + "".join(f"<div><b>{i}</b><p>{h}</p></div>" for i, h in enumerate(L["how"], 1)) + "</div>")
+    st.html(f"<div class='ar-note'>{L['privacy']}</div>")
     st.subheader(L["principles_h"])
-    st.markdown("".join(f"<div class='pr'><div class='n'>{i}</div><div>{p}</div></div>" for i, p in enumerate(L["principles"], 1)), unsafe_allow_html=True)
-    st.markdown(f"<div class='quote'>“{L['quote']}”</div><div class='by'>{L['quote_by']}</div>", unsafe_allow_html=True)
+    st.html("".join(f"<div class='pr'><div class='n'>{i}</div><div>{p}</div></div>" for i, p in enumerate(L["principles"], 1)))
+    st.html(f"<div class='quote'>“{L['quote']}”</div><div class='by'>{L['quote_by']}</div>")
 
-# ================================================================== library
-elif page == P[1]:
-    band(L["lib_h"])
+
+def p_library():
+    lib = st.session_state.lib
+    head_audit(L["lib_h"])
     c1, c2, c3 = st.columns([1, 1, 1])
     if c1.button(L["demo_btn"]):
         st.session_state.lib = E.demo_library(); lib = st.session_state.lib
@@ -312,9 +291,11 @@ elif page == P[1]:
         if b.button(L["remove"], key="rm_" + cname):
             del lib[cname]; st.rerun()
 
-# ================================================================== analysis
-elif page == P[2]:
-    band(L["an_h"])
+
+
+def p_analysis():
+    lib = st.session_state.lib
+    head_audit(L["an_h"])
     if not lib:
         st.info(L["an_empty"])
     else:
@@ -328,7 +309,7 @@ elif page == P[2]:
         if fl.small.any(): st.caption(L["small"])
         hm = pd.DataFrame({"c": fl.course, "s": fl.stream.astype(str), "f": fl["n_flags"]})
         base = alt.Chart(hm, title=L["map_h"]).encode(x=alt.X("s:N", title=L["stream"]), y=alt.Y("c:N", title=None))
-        chart((base.mark_rect(stroke="#FFFFFF", strokeWidth=2).encode(color=alt.Color("f:Q", title=L["flags"], scale=alt.Scale(domain=[0, 5], range=["#EBF6F7", "#165E83", "#8F2E14"]))) +
+        chart((base.mark_rect(stroke="#FFFFFF", strokeWidth=2).encode(color=alt.Color("f:Q", title=L["flags"], scale=alt.Scale(domain=[0, 5], range=["#EAF1F5", "#165E83", SHU]))) +
                base.mark_text(fontSize=15, fontWeight="bold").encode(text="f:Q", color=alt.condition("datum.f >= 2", alt.value("#FFFFFF"), alt.value(INK)))).properties(height=48 * fl.course.nunique()), h=48 * fl.course.nunique() + 110)
         st.subheader(L["dist_h"])
         tabs = st.tabs(list(lib))
@@ -344,7 +325,7 @@ elif page == P[2]:
                     pts = alt.Chart(dm, title=f"{L['module']} {m[-1]}").mark_point(filled=True, size=46, opacity=.8).encode(
                         x=alt.X("v:Q", title=L["points"], scale=alt.Scale(domain=[50, 100], zero=False)), y=alt.Y("stream:N", title=None), yOffset=alt.YOffset("jit:Q"),
                         color=alt.Color("k:N", title=None, scale=alt.Scale(domain=L["rnd"], range=[AI, BEN])), tooltip=["student", "v"]).transform_calculate(jit="random()")
-                    rules = alt.Chart(pd.DataFrame({"b": [85, 90, 95]})).mark_rule(strokeDash=[4, 3], color="#C39143").encode(x=alt.X("b:Q", scale=alt.Scale(domain=[50, 100])))
+                    rules = alt.Chart(pd.DataFrame({"b": [85, 90, 95]})).mark_rule(strokeDash=[4, 3], color=KIN).encode(x=alt.X("b:Q", scale=alt.Scale(domain=[50, 100])))
                     panels.append((rules + pts).properties(height=70 * d["stream"].nunique() + 30, width=300))
                 chart(alt.hconcat(*panels))
         cc = E.cross_courses(lib)
@@ -370,9 +351,11 @@ elif page == P[2]:
             a.download_button(L["dl_pdf"], E.pdf_report(lib, L["rep"]), "admission_rating_audit.pdf", "application/pdf", type="primary")
             b.download_button(L["dl_xlsx"], E.xlsx_export(lib), "admission_rating_audit.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
-# ================================================================== tools
-elif page == P[3]:
-    band(L["g_h"]); st.caption(L["g_note"])
+
+
+def p_grade():
+    lib = st.session_state.lib
+    head_tools(L["g_h"]); st.caption(L["g_note"])
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(f"**{L['m1']}**"); a1 = st.number_input(L["cw"], 0.0, 100.0, 80.0, 0.5, key="a1"); i1 = st.number_input(L["iw"], 0.0, 100.0, 76.0, 0.5, key="i1"); m1 = st.number_input(L["mc"], 0.0, 100.0, 82.0, 0.5, key="m1")
@@ -392,8 +375,10 @@ elif page == P[3]:
     for cond, msg in [(i1 < 50 or i2 < 50, L["gate_iw"]), (m1 < 50 or m2 < 50, L["gate_mc"]), (e < 50, L["gate_ex"])]:
         if cond: st.error(msg)
 
-elif page == P[4]:
-    band(L["s_h"]); st.write(L["s_q"])
+
+def p_share():
+    lib = st.session_state.lib
+    head_tools(L["s_h"]); st.write(L["s_q"])
     c1, c2, c3 = st.columns(3)
     cod = dict(cw=c1.checkbox(L["comp"]["cw"], False), iw=c2.checkbox(L["comp"]["iw"], True), mc=c3.checkbox(L["comp"]["mc"], False))
     s = E.share_without_criteria(cod); st.metric(L["s_val"], fmt(s))
@@ -405,13 +390,14 @@ elif page == P[4]:
     xs = np.round(np.arange(0, 0.501, 0.025), 3)
     cv = pd.DataFrame([(x, f"{l} ({b})", E.required_for(b, x)) for b, l in [(95, "A"), (90, "A-"), (85, "B+")] for x in xs], columns=["s", "l", "r"])
     ln_ = alt.Chart(cv, title=L["req_curve"]).mark_line(strokeWidth=3).encode(x=alt.X("s:Q", title=L["share_lbl"]), y=alt.Y("r:Q", title=L["points"], scale=alt.Scale(domain=[76, 96])),
-        color=alt.Color("l:N", title=L["letter_lbl"], scale=alt.Scale(range=[TETSU, AI, "#C39143"])))
+        color=alt.Color("l:N", title=L["letter_lbl"], scale=alt.Scale(range=[TETSU, AI, KIN])))
     chart(ln_ + alt.Chart(pd.DataFrame({"x": [s2]})).mark_rule(color=BEN, strokeWidth=2).encode(x="x:Q") +
           alt.Chart(pd.DataFrame({"x": [0.2]})).mark_rule(color=RIK, strokeDash=[5, 4]).encode(x="x:Q"))
 
 
-elif page == P[5]:
-    band(L["r_h"])
+def p_rubric():
+    lib = st.session_state.lib
+    head_tools(L["r_h"])
     title = st.text_input(L["r_title"], "Essay")
     st.markdown(f"**{L['r_levels']}**")
     cols = st.columns(5); defaults = [100, 80, 60, 40, 0]
@@ -429,8 +415,10 @@ elif page == P[5]:
     st.metric(L["r_score"], fmt(sum(pts), 1)); st.caption(" + ".join(fmt(p, 1) for p in pts) + f" = {fmt(sum(pts), 1)}")
     st.download_button(L["r_dl"], E.rubric_docx(title, ed, L["lv"], shares), "rubric.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
-elif page == P[6]:
-    band(L["b_h"])
+
+def p_boundary():
+    lib = st.session_state.lib
+    head_tools(L["b_h"])
     c1, c2, c3, c4 = st.columns(4)
     mu = c1.number_input(L["b_mean"], 50.0, 100.0, 86.0, 0.5); sd = c2.number_input(L["b_sd"], 1.0, 20.0, 6.0, 0.5)
     rel = c3.slider(L["b_rel"], 0.3, 0.95, 0.6, 0.05); bound = c4.number_input(L["b_bound"], 50.0, 100.0, 90.0, 1.0)
@@ -443,13 +431,30 @@ elif page == P[6]:
     grid2 = np.round(np.arange(0.3, 0.951, 0.05), 2)
     rk = pd.DataFrame([(r, 100 * E.boundary_risk(mu, sd, r, bound, n=40_000)[0], L["sim"]) for r in grid2] + [(r, 100 * np.arccos(np.sqrt(r)) / np.pi, L["shep"]) for r in grid2], columns=["r", "w", "k"])
     chart((alt.Chart(rk, title=L["risk_curve"]).mark_line(point=True, strokeWidth=3).encode(x=alt.X("r:Q", title=L["rel_lbl"]), y=alt.Y("w:Q", title=L["pct"]),
-           color=alt.Color("k:N", title=None, scale=alt.Scale(range=[AI, "#C39143"])), strokeDash=alt.StrokeDash("k:N", legend=None))
+           color=alt.Color("k:N", title=None, scale=alt.Scale(range=[AI, KIN])), strokeDash=alt.StrokeDash("k:N", legend=None))
            + alt.Chart(pd.DataFrame({"x": [rel]})).mark_rule(color=BEN, strokeWidth=2).encode(x="x:Q")).properties(height=300))
 
 
-elif page == P[7]:
-    band(L["ch_h"])
+def p_checklists():
+    lib = st.session_state.lib
+    head_tools(L["ch_h"])
     for head, items, key in [(L["ch_t"], L["ch_teacher"], "t"), (L["ch_c"], L["ch_comm"], "c")]:
         st.subheader(head)
         done = sum(st.checkbox(it, key=f"{key}{i}") for i, it in enumerate(items))
         st.progress(done / len(items), text=f"{done} / {len(items)} {L['done']}")
+
+
+# ------------------------------------------------------------------ index: pages as marks on a scale
+FUNCS = [p_overview, p_library, p_analysis, p_grade, p_share, p_rubric, p_boundary, p_checklists]
+PATHS = ["overview", "library", "analysis", "final-grade", "share-without-criteria", "rubric", "boundary-risk", "checklists"]
+PAGES = [st.Page(f, title=t, url_path=u, default=(i == 0)) for i, (f, t, u) in enumerate(zip(FUNCS, P, PATHS))]
+pg = st.navigation(PAGES, position="hidden")
+with st.container(horizontal=True, vertical_alignment="center", key="nav"):
+    for gkey, glabel, idx in [("grp0", "", (0,)), ("grp1", L["grp_audit"], (1, 2)), ("grp2", L["grp_tools"], range(3, 8))]:
+        with st.container(horizontal=True, vertical_alignment="center", width="content", key=gkey):
+            if glabel:
+                st.markdown(f"<div class='ar-grp'>{glabel}</div>", unsafe_allow_html=True, width="content")
+            for i in idx:
+                st.page_link(PAGES[i], label=L["nav"][i])
+U.mark_active("" if pg.url_path in ("", PATHS[0]) else pg.url_path)
+pg.run()
